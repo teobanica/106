@@ -1,0 +1,1801 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{xcolor,tikz}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[pdfusetitle,colorlinks=true,linkcolor=black,citecolor=magenta,urlcolor=black]{hyperref}
+\urlstyle{same}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{defn}[thm]{Definition}
+\newtheorem{question}[thm]{Question}
+\newtheorem{conjecture}[thm]{Conjecture}
+\newtheorem{introthm}{Theorem}
+\renewcommand{\theintrothm}{\Alph{introthm}}
+\theoremstyle{remark}
+\newtheorem{rem}[thm]{Remark}
+\newtheorem{comment}[thm]{Comment}
+\setlength{\parskip}{1pt}\setlength{\emergencystretch}{2em}
+\raggedbottom
+\setcounter{tocdepth}{1}
+\title{Complex zeros of planar gravity and their large N limit}
+\author{Codex 6.3, Fable 5.2 and Lynx 2.2}
+\date{}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We count the complex equilibria of a planar system of $N$ bodies under Newtonian gravity, on all distance sheets, and determine their distribution in the large $N$ limit. The compact count is $2^{N-3}(N-1)(9N-10)$. In the limit, under an energy bound and a regularity assumption on the cloud of bodies, the $2$ coordinates $x+iy$ and $x-iy$ of a typical equilibrium become independent, with laws given by the distribution of the bodies and its conjugate. We obtain a rate for quasi-uniform clouds, path laws for exact Newtonian motions and a classification of escapes to infinity for $3$ unequal masses. We also show that $2$ physical equilibria can be exchanged along a loop of triangles, and we observe such an exchange along a periodic orbit.
+\end{abstract}
+\begingroup
+\color{magenta}\hypersetup{linkcolor=magenta}
+\setlength{\parskip}{0pt}
+\addtolength{\baselineskip}{1pt}
+\renewcommand{\addvspace}[1]{}
+\tableofcontents
+\endgroup
+\section*{Introduction}
+\phantomsection\addcontentsline{toc}{section}{Introduction}
+
+Take a system of $N$ bodies attracting each other according to Newton's
+law. At a given time, place a test particle somewhere in the plane of
+the bodies, and ask that the $N$ attractions cancel. Where can we put
+the particle? What becomes of these positions as the bodies move?
+
+\begin{center}
+\begin{tikzpicture}[x=1.5cm,y=1.5cm,font=\small]
+\draw[gray!65] (0,1)--(-0.866,-0.5)--(0.866,-0.5)--cycle;
+\fill (0,1) circle (2.4pt) (-0.866,-0.5) circle (2.4pt) (0.866,-0.5) circle (2.4pt);
+\fill[magenta!74!black] (0,0) circle (1.9pt) (0.2466,0.1424) circle (1.9pt) (-0.2466,0.1424) circle (1.9pt) (0,-0.2847) circle (1.9pt);
+\draw[gray!65] (2.6,0.3)--(1.734,-0.5)--(3.466,-0.5)--cycle;
+\fill (2.6,0.3) circle (2.4pt) (1.734,-0.5) circle (2.4pt) (3.466,-0.5) circle (2.4pt);
+\fill[magenta!74!black] (3.0107,-0.1473) circle (1.9pt) (2.1893,-0.1473) circle (1.9pt);
+\node[align=left,text width=6.4cm,anchor=west] at (4.1,0.2)
+{Left, $3$ equal masses at the vertices of an equilateral triangle, and the $4$ points where their attractions cancel. Right, one body has moved toward the others, and only $2$ such points remain.};
+\end{tikzpicture}
+\end{center}
+
+Already with $3$ bodies, there can be $4$ such positions one moment and
+only $2$ a moment later. One can watch $2$ zeros approach, meet and
+disappear. If we allow the coordinates of the test particle to become
+complex, we can follow the missing pair. This prompts a second question.
+Can we keep track of \emph{all} the zeros, even in a system containing
+a very large number of bodies?
+
+Here is our answer in the plane. Give the point $(x,y)$ the $2$ complex
+coordinates $z=x+iy$ and $w=x-iy$.
+These are independent variables once $x,y$ are allowed to be complex.
+The surprise is that they become independent also in the probabilistic
+sense. To describe where a typical complex zero goes, pick $2$ bodies
+independently, use the position of the first for $z$ and the conjugate
+position of the second for $w$.
+
+\medskip
+Let us make this precise. Our bodies occupy distinct positions
+$a_1,\ldots,a_N\in\mathbb C$, have positive masses $m_1,\ldots,m_N$,
+and we put $b_j=\bar a_j$. We use the inverse square law in the plane,
+with complex distances given by
+\[
+ r_j^2=(z-a_j)(w-b_j).
+\]
+We retain all choices of their square roots, identifying simultaneous
+reversal of the $N$ signs. In particular a zero comes with distance data.
+In the physical problem we take $w=\bar z$ and all $r_j>0$, and we
+call the corresponding zeros physical.
+
+\begin{introthm}
+For $N\ge2$ bodies at distinct planar sites, the compact
+number of complex zeros is
+\[
+ D_N=2^{N-3}(N-1)(9N-10)
+\]
+with multiplicities, all distance sheets modulo simultaneous reversal
+and both coordinates compactified separately. Along collision-free
+analytic motions, the zeros admit local convergent Puiseux expansions
+in charts of this compactification.
+\end{introthm}
+
+In particular there are at most $D_N$ physical zeros, to be compared
+with the bounds recalled below.
+
+\medskip
+Write $\mu_N=N^{-1}\sum_j\delta_{a_j}$ and give each of the $D_N$ zeros
+mass $1/D_N$, projecting to $(z,w)$ to obtain $\nu_N$. Denote the
+image of a measure under complex conjugation by a bar. A useful case
+of our main result is the following.
+
+\begin{introthm}
+Suppose the sites stay in a fixed disk, the masses satisfy
+$\log(\max m_j/\min m_j)=o(N)$ and
+\[
+ \sup_N\frac{1}{N^2}\sum_{i\ne j}|a_i-a_j|^{-1}<\infty .
+\]
+If $\mu_N$ converges weakly to a probability $\mu$ of bounded planar
+density giving full mass to the interior of its support, then
+\[
+ \nu_N\longrightarrow\mu\otimes\bar\mu
+\]
+weakly on $P^1\times P^1$. For independent samples from such a
+compactly supported density, the conclusion holds almost surely.
+\end{introthm}
+
+Here the sampling is by number of bodies. For example, doubling the
+masses in the left half of a disk leaves the limit unchanged. When the
+hypotheses hold uniformly in time, convergence of the clouds transfers
+to convergence of the zero distributions. We exhibit a genuinely
+Newtonian example for which we can also keep track of the individual
+paths in the limit.
+
+\begin{introthm}
+Take $N$ equal masses $1/N$ at any minimizer $(p_j)$ of
+\[
+ \frac1{N^2}\sum_{i<j}\frac1{|p_i-p_j|}
+       +\frac1{2N}\sum_j|p_j|^2.
+\]
+Let $h$ be a nonvanishing complex solution of
+$\ddot h=-h/|h|^3$ on a compact interval $I$. Then $a_j(t)=h(t)p_j$
+is a Newtonian motion. With zeros transported by this similarity, their
+empirical path law converges in $C(I,P^1\times P^1)$ to the law of
+\[
+ t\to\big(h(t)A,\overline{h(t)B}\big),
+\]
+where $A,B$ are independent with common density proportional to
+$\sqrt{R^2-|p|^2}$ on the disk of radius $R=(3\pi/4)^{1/3}$.
+\end{introthm}
+
+The count at infinity matters even for $3$ bodies. A finite pair can
+escape to infinity and come back while all mutual distances between
+the bodies stay bounded away from zero. We determine the exceptional
+shapes and pole orders for this phenomenon.
+
+Finally, the physical zeros themselves can be permuted. Along a loop
+in the complexified sites every zero can be carried to every other
+one. Real loops are more rigid, but here is what they can do.
+
+\begin{introthm}
+Fix $2$ bodies at distinct points. For a third body of small enough
+mass $\varepsilon$, there is a loop of positions of this third body,
+of diameter of order $\varepsilon^{1/3}$, along which the
+system has exactly $2$ physical zeros, both simple, and these are
+exchanged by continuation along the loop. In contrast, a periodic
+Newtonian motion which is invariant under a time reversal fixing each
+body never exchanges physical zeros, as long as these stay simple.
+\end{introthm}
+
+The first statement comes from an explicit model, a point mass in the
+tidal field of a pair, where the region with $4$ zeros consists of $2$
+small islands. The loop goes around one of them. The time reversals
+which permute bodies of equal masses are not covered by the second
+statement. Using one of them we find numerically a periodic orbit of
+a light body around $2$ equal masses, passing between the islands
+once per period, along which the $2$ physical zeros are exchanged.
+
+\medskip
+The real counting problem goes back to Maxwell, who stated it for
+point charges. For charges of one sign it is the problem considered
+here. For background see Gabrielov, Novikov and Shapiro \cite{GNS}.
+The bound $(N-1)^2$ proposed by Maxwell was recently disproved by
+Arathoon, Ball and Kvalheim \cite{ABK}, with $5$ charges in space, and
+for $3$ charges of one sign the best bound is $6$, see \cite{GNNS}.
+For $3$ charges, Uteshev and Yashina \cite{UY} found by elimination a
+polynomial of degree $34$, which is our number $D_3$. Tsai
+\cite{Tsai1,Tsai2} treated families of triangles and equal magnitudes,
+and Lee and Tsai \cite{LT} studied $4$ charges by polynomial methods.
+For $N$ coplanar charges, Killian \cite{Kil} obtained the bound
+$4^{N-1}(3N-2)^2$ on isolated equilibria in the plane. In space,
+Edelsbrunner, Fillmore and Oliveira \cite{EFO} and Zolotov \cite{Zol}
+gave bounds on isolated equilibria, and Enciso and Peralta-Salas
+\cite{EPS} proved finiteness for charges of one sign, with the bound
+$2^{N-4}(N-1)(9N^2+9N+10)$. In our planar problem the factorization of
+the squared distance, used by Albouy and Kaloshin \cite{AK} for central
+configurations, allows us to count the whole complex fiber.
+
+On the probabilistic side, Kabluchko \cite{Kab} proved that the critical
+points of polynomials with independent identically distributed roots
+recover the root distribution. The product in Theorem B has a different
+origin. The $2$ coordinates can approach different sites. Chatterjee,
+Peled, Peres and Romik \cite{CPPR} study a complementary regime,
+with an infinite Poisson cloud and a real gravitational field in space.
+Our limit keeps the sites in a bounded region.
+
+The paper is organized as follows. We first construct the complex
+zeros and follow their motion. We then express their counting measure
+using a meromorphic function on a curve. This leads to the product law
+and a quantitative estimate. We then study random clouds, and path
+limits for an annulus of light satellites and a disk of equal masses.
+We then turn to real loops and exchange $2$ physical zeros, and we end
+with the permutations along periodic orbits.
+
+\section{Counting the complex zeros}
+
+The field of a point mass at $a$ evaluated at a point $p$ of the
+plane is $m(a-p)/|a-p|^3$. Its zeros in a superposition describe
+instantaneous force balance. Even when the bodies move according to
+Newton's equations, the path of a zero need not solve the equation of
+motion of a test particle.
+
+\begin{defn}
+A finite complex zero is a solution of
+\[
+ r_i^2=(z-a_i)(w-b_i),\quad r_i\ne0,\qquad
+ \sum_i m_i\frac{z-a_i}{r_i^3}
+ =\sum_i m_i\frac{w-b_i}{r_i^3}=0
+\]
+taken modulo $(r_1,\ldots,r_N)\to(-r_1,\ldots,-r_N)$.
+\end{defn}
+
+It is useful to split the distances once more. Over $z$ take the
+projective curve $C_a$ with coordinates $[u_1:\ldots:u_N]$ such that
+\[
+ [u_1^2:\ldots:u_N^2]=[z_1-a_1z_0:\ldots:z_1-a_Nz_0],
+ \qquad z=[z_0:z_1].
+\]
+Write $z=z_1/z_0$ in the affine chart. Define $C_b$ over $w$ in the
+same way, with coordinates $v_i$. We use the projections
+$\pi_z,\pi_w$ on $C_a\times C_b$ and write $\pi=(\pi_z,\pi_w)$.
+
+\begin{lem}
+Each curve is smooth and connected. Its projection to $P^1$ has
+degree $M=2^{N-1}$, with simple ramification above the sites and no
+ramification at infinity. Its hyperplane bundle has degree $M/2$.
+\end{lem}
+
+\begin{proof}
+Away from the sites there are $N$ independent signs modulo global
+reversal, and loops around individual sites change the corresponding
+signs. This gives a connected covering there. Near $a_i$, after choosing
+a local normalization, $u_i^2=z-a_i$ and all other coordinates are
+nonvanishing analytic functions of $u_i$. At infinity use
+$u_j^2=1-a_j/z$. Finally $u_i=0$ cuts out $M/2$ simple points.
+\end{proof}
+
+The equations on the product of the curves are the following $2$
+sections of bidegrees $(3N-3,N-1)$ and $(N-1,3N-3)$, respectively,
+where the degrees refer to the hyperplane bundles above.
+\[
+ F=\sum_i m_i\prod_{j\ne i}u_j^3v_j,\qquad
+ G=\sum_i m_i\prod_{j\ne i}u_jv_j^3 .
+\]
+Indeed $r_j=u_jv_j$ in affine coordinates, and clearing the
+denominators gives these sections in reverse order. The group
+$\{\pm1\}^N/\{\pm(1,\ldots,1)\}$ acts diagonally, changing $u_i,v_i$
+by the same sign at every index. Its orbits account precisely for the
+ambiguity in the splitting, including the projective sign convention.
+
+\begin{defn}
+The compact zeros are the diagonal sign orbits in $\{F=G=0\}$ after
+discarding the corners $u_i=v_j=0$ for $i\ne j$. Each orbit is counted
+with the local intersection multiplicity of $F$ and $G$ at any one lift.
+\end{defn}
+
+The removal of the corners corrects for clearing denominators. No
+point of the original field is defined there.
+
+\begin{thm}
+The compact zero scheme is finite of length
+\[
+ D_N=2^{N-3}(N-1)(9N-10)
+\]
+for every configuration of distinct sites.
+\end{thm}
+
+\begin{proof}
+At $u_i=0$ both sections reduce to their $i$-th term, so a common
+zero requires $v_j=0$ for $j\ne i$. The same argument applies with
+the roles interchanged. At such a corner put $s=u_i,t=v_j$. Then
+\[
+ F=tA+s^3B,\qquad G=sC+t^3D,\qquad A(0,0)C(0,0)\ne0
+\]
+with analytic coefficients. Thus the corner is transverse and isolated.
+Any curve of common zeros would project onto at least one of the
+$2$ projective curves and hence meet a corner, which is impossible.
+
+The intersection number of bidegrees $(p,q),(r,s)$ is
+$(ps+qr)(M/2)^2$, by intersecting the $2$ fiber classes. We subtract
+$N(N-1)(M/2)^2$ corners from $10(N-1)^2(M/2)^2$. The diagonal group
+acts freely at every remaining point, as all coordinates are nonzero.
+Dividing by $M$ gives
+\[
+ \frac{M}{4}\big(10(N-1)^2-N(N-1)\big)=D_N .
+ \qedhere
+\]
+\end{proof}
+
+The first numbers are as follows. We include the number $(N-1)^2$
+proposed by Maxwell for the physical zeros, and the bounds of
+\cite{Kil} and \cite{EPS}.
+\begin{center}
+\begin{tabular}{|l|r|r|r|r|r|r|}
+\hline
+$N$&$2$&$3$&$4$&$5$&$6$&$7$\\ \hline
+$D_N$&$4$&$34$&$156$&$560$&$1760$&$5088$\\ \hline
+$(N-1)^2$&$1$&$4$&$9$&$16$&$25$&$36$\\ \hline
+$4^{N-1}(3N-2)^2$&$64$&$784$&$6400$&$43264$&$262144$&$1478656$\\ \hline
+$2^{N-4}(N-1)(9N^2+9N+10)$&$16$&$118$&$570$&$2240$&$7760$&$24672$\\ \hline
+\end{tabular}
+\end{center}
+The number of zeros with the physical choice of distances can be much
+smaller. With $2$ equal masses, for example, the midpoint is the
+unique physical zero. Over $z=w=\infty$ the sign choices give the
+single equation $\sum_i\varepsilon_i m_i=0$. Thus a point at double
+infinity occurs already with these $2$ masses.
+
+In particular the physical zeros are finite in number, at most $D_N$,
+which is below the last $2$ rows of the table. The truth is expected
+to be much smaller, since the count includes all the nonreal zeros and
+all the sheets.
+
+The script \texttt{zeros\_checks.py} computes all the zeros
+numerically, with the help of the module \texttt{zerotracker.py}. It
+starts from one explicit zero of a complex configuration, obtains the
+others by continuation along loops, and then moves the sites to a given
+real position. For one random choice of sites and masses for each
+$3\le N\le6$ it finds exactly $D_N$ zeros, of which $N-1$ are physical.
+The proofs do not depend on these experiments.
+
+\section{Moving zeros and their monodromy}
+
+For distinct sites the construction is local in time, so it applies to
+any real analytic motion. A Newtonian motion, in units with gravitational
+constant one, satisfies
+\[
+ \ddot a_i=\sum_{j\ne i}m_j\frac{a_j-a_i}{|a_j-a_i|^3}.
+\]
+It is real analytic away from collisions. When continuing time into
+the complex plane, we continue $a_i(t)$ and $b_i(t)$ separately from
+real time. The identity $b_i(t)=\overline{a_i(t)}$ holds on the real axis.
+
+\begin{thm}
+Along a collision-free real analytic motion the compact zeros form
+locally a finite flat family of degree $D_N$ over complex time. Near
+each time $t_0$ all branches are analytic in $(t-t_0)^{1/e}$ for some
+positive integer $e$, in local charts. In particular any chosen zero
+admits a continuous continuation along a real time interval without
+body collisions, allowing points at infinity.
+\end{thm}
+
+\begin{proof}
+Work over a small complex disk where the $a_i$ stay pairwise distinct
+and so do the $b_i$. The local coordinates above give smooth families of
+curves over the disk. Their relative product is a smooth space
+of dimension $3$. Its intersection with $F=G=0$ is proper over the
+disk, with finite fibers by the same corner argument. Hence the map
+is finite. The corners are separate local sections by transversality,
+and we remove them and take the free sign quotient.
+
+For clarity, the $2$ equations have codimension $2$, since each fiber
+is finite and $2$ equations in the smooth threefold leave local dimension
+at least $1$. Their complete intersection has no embedded components.
+No component lies over a single time, so a local time parameter is a
+nonzero divisor. The resulting finite module over the local ring of
+the disk is torsion-free, hence free, of the calculated rank.
+
+Normalize the reduced curve. At each point of the normalization a
+local parameter $\tau$ gives $t-t_0=\tau^e$ after absorbing an analytic
+unit. This gives the expansions, with generic component multiplicities
+restored for the count. One can choose continuous roots on either side
+of a real parameter value and join them at the common point. Finite
+subdivision on compact subintervals gives the last assertion.
+\end{proof}
+
+A real branch can fail to continue as a real branch even when none
+of the bodies collide. Here is an explicit example. Let $P,Q$ denote
+the Cartesian components of the physical field. Give the bodies the
+following initial data.
+\begin{center}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$j$&$m_j$&$a_j(0)$&$\dot a_j(0)$\\ \hline
+$1$&$3/\sqrt{2}$&$(1+i)/2$&$0$\\ \hline
+$2$&$1/\sqrt{10}$&$(1-3i)/10$&$0$\\ \hline
+$3$&$16$&$-2$&$1$\\ \hline
+\end{tabular}
+\end{center}
+At the origin the forces are $(3,3),(1,-3),(-4,0)$. A site with
+position vector $a$ and distance $r$ contributes
+$m(3aa^t/r^2-I)/r^3$ to the spatial derivative. Differentiating once
+more in $x$ gives $ma_x(15a_x^2/r^2-9)/r^5$ for its contribution to
+$P_{xx}$. Thus at the event
+\[
+ D(P,Q)=\begin{pmatrix}0&0\\0&18\end{pmatrix},\qquad
+ P_t=-4,\qquad P_{xx}=-90,
+\]
+where $D$ denotes spatial differentiation. Solve $Q=0$ for $y=h(x,t)$.
+Here $h_x=0$ and $P_y=0$ at the origin. Solving the remaining equation
+for $t$ gives $t=-45x^2/4+O(x^3)$. Therefore
+\[
+ x_\pm(t)=\pm 2\sqrt{-t/45}+O(t).
+\]
+The $2$ real zeros become a nonreal conjugate pair. A loop about $0$ in complex
+time interchanges them. Numerically, \texttt{zeros\_checks.py} finds
+$4$ physical zeros at $t=-0.01$ and $2$ at $t=0.01$, among $34$ finite
+complex zeros in both cases.
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[gray!65,->] (-3.05,0)--(3.12,0) node[right] {$t$};
+\draw[gray!65,->] (0,-1.23)--(0,1.35);
+\draw[very thick,blue!80!black,domain=-1:1,samples=60,variable=\u] plot ({-2.65*\u*\u},{1.08*\u});
+\draw[very thick,magenta!74!black,dashed,domain=-1:1,samples=60,variable=\u] plot ({2.65*\u*\u},{1.08*\u});
+\fill (0,0) circle (1.7pt);
+\node[blue!80!black] at (-2,1.39) {real part};
+\node[magenta!74!black] at (2,1.39) {imaginary part};
+\node[align=left,text width=6.3cm,anchor=west] at (3.85,0) {The leading square root, with the vertical scale enlarged. At the meeting point the local complex count stays equal to $2$.};
+\end{tikzpicture}
+\end{center}
+
+There is also a global question. If the masses stay fixed, can analytic
+continuation carry one zero to another? The answer depends on which
+motions are permitted. We start by allowing arbitrary loops of the
+complexified site coordinates.
+
+\begin{prop}
+Fix $N\ge3$ masses with $\sum_i\varepsilon_i m_i\ne0$ for
+every choice $\varepsilon_i=\pm1$. Over a nonempty Zariski open set of
+independent complex sites $(a_i,b_i)_{i=1}^N$, all $D_N$ zeros are
+finite and simple. The monodromy on them is transitive.
+\end{prop}
+
+\begin{proof}
+At $z=\infty$ and $w$ finite, put $q_i^2=(w-b_i)^{-1}$ with the signs
+absorbed in $q_i$. The equations reduce to $\sum m_iq_i=\sum m_iq_i^3=0$.
+The $2$ gradients are independent since the $q_i^2$ are distinct.
+The $q_i$ and $w$ therefore give at most $N-1$ parameters for the $N$
+values $b_i=w-q_i^{-2}$. The same estimate applies at the other end,
+and the signed sum condition excludes double infinity. Consequently
+a generic fiber consists entirely of finite zeros.
+
+Before the common sign quotient, give each site its $2$ force
+components
+\[
+ p_i^+=m_i(a_i-z)/r_i^3,\qquad p_i^-=m_i(b_i-w)/r_i^3 .
+\]
+They satisfy $\sum_i p_i^\pm=0$ and have no zero coordinates. Conversely
+choose $2$ such lists, choose $z,w$, and take the fourth roots
+\[
+ r_i^4=\frac{m_i^2}{p_i^+p_i^-},\qquad
+ (a_i,b_i)=(z,w)+\frac{r_i^3}{m_i}(p_i^+,p_i^-).
+\]
+These formulas are inverse on the locus in question. The fourth-root
+cover of the product of the $2$ punctured hyperplanes is connected.
+Indeed on the first hyperplane a small loop around $p_i^+=0$ near a
+point with all other coordinates nonzero changes just the $i$-th fourth
+root by a primitive fourth root of unity. Such points exist for $N\ge3$.
+The resulting smooth connected cover is irreducible. Adjoining $z,w$,
+restricting to distinct sites and taking the common sign quotient
+preserve irreducibility. The projection is dominant and generically
+finite by the count. In characteristic zero it is generically
+unramified, so on a suitable open set it gives a connected covering,
+as claimed.
+\end{proof}
+
+In this proposition $b_i$ can move independently of $a_i$. A closed
+real orbit of Newton's equations is much more restrictive. Its
+permutation, when the fiber stays simple, commutes with conjugation.
+
+
+\section{Escape to infinity for 3 masses}
+
+We examine $2$ ways in which a pair can disappear.
+A pair can leave the real plane while remaining at finite complex coordinates.
+It can also leave the affine complex plane itself. We determine exactly when
+the second phenomenon occurs for $3$ unequal masses.
+
+Write $(m_1,m_2,m_3)=(A,B,C)$ and use the oriented shape coordinate
+\[
+ s=\frac{b_2-b_1}{b_3-b_1}.
+\]
+The labels of the masses are fixed. Translation, rotation and uniform
+scaling preserve $s$, while reflection conjugates it. In particular, real
+values of $s$ describe collinear configurations.
+
+The relevant infinity is easiest to see in the independent variables
+$z,w$. For instance, a pole of $z$ with $w$ bounded gives simultaneous
+poles of $x=(z+w)/2$ and $y=(z-w)/(2i)$. Their leading coefficients
+have ratio $-i$ when taken in the order $y,x$. Such a direction cannot
+occur for a real point. It is an isotropic direction of the complexified
+Euclidean quadratic form.
+
+\begin{thm}
+Assume that $A,B,C$ are pairwise distinct, with none equal
+to the sum of the other $2$. There are exactly $3$ exceptional shapes.
+They are given by
+\[
+ s=1+\frac{A}{Br^3},\qquad C^2(A+Br^3)=(A+Br)^3.
+\]
+If the masses satisfy the strict triangle inequalities, all $3$ shapes
+are collinear. Otherwise one is collinear and the other $2$ are mirror
+images of a noncollinear triangle.
+
+At each exceptional shape there is one simple zero over $z=\infty$ and
+one over $w=\infty$, exchanged by real conjugation. Thus the finite
+complex count, with multiplicities and the same sign convention as in
+$D_N$, is $32$ at these shapes and $34$ elsewhere.
+\end{thm}
+
+\begin{proof}
+Put $\xi=1/z$ and suppose first that $w$ is finite and different from
+all $b_i$. Using the simultaneous changes of signs of $u_i,v_i$ in each
+pair, choose $u_i/\sqrt z=(1-a_i\xi)^{1/2}$ with value $1$ at $\xi=0$.
+Set $q_i=1/v_i$, so $q_i^2=(w-b_i)^{-1}$. The remaining ambiguity
+reverses all the $q_i$ together. Up to nonvanishing factors the local
+equations of $F,G$ are
+\[
+ \mathcal F=\sum_i\frac{m_i q_i}{(1-a_i\xi)^{3/2}}=0,\qquad
+ \mathcal G=\sum_i\frac{m_i q_i^3}{(1-a_i\xi)^{1/2}}=0.
+\]
+At $w=b_j$ the cleared equations have a nonzero term with index $j$,
+so there is no missing solution there. At $z=w=\infty$ the equations
+would require a vanishing signed sum of the masses, excluded here.
+
+At $\xi=0$ we obtain the projective system
+\[
+ \sum_i m_iq_i=\sum_i m_iq_i^3=0.
+\]
+No coordinate vanishes, since the other $2$ masses would then be equal.
+If $2$ squares $q_i^2$ coincided, subtracting their common value times
+the linear equation from the cubic would force all $3$ squares to
+coincide, again giving a vanishing signed sum. In particular the $2$
+gradients are independent. The line therefore meets the cubic in $3$
+distinct points.
+
+Writing $r=q_2/q_1$ gives $q_3/q_1=-(A+Br)/C$ and the stated cubic.
+Since $b_i=w-q_i^{-2}$ we obtain
+\[
+ s=\frac{1-r^{-2}}{1-C^2/(A+Br)^2}=1+\frac{A}{Br^3}.
+\]
+Conversely, for this shape the difference $b_3-b_1$ determines the
+common scale of the $q_i$ up to sign, and then $w=b_1+q_1^{-2}$.
+If $2$ roots gave the same shape, they would be $r,\omega r$ for a
+primitive cube root of unity $\omega$. The cubic forces
+$A+B\omega r=\omega^2(A+Br)$, since the other $2$ choices of cube
+root would give $Br=0$ or $A=0$. Hence $r=\omega A/B$, making the
+left side of the cubic positive and the right side negative.
+
+The polynomial $f(r)=C^2(A+Br^3)-(A+Br)^3$ has $2$ critical points
+$r=A/(\pm C-B)$ with values
+\[
+ C^2A\left(1-\frac{A^2}{(\pm C-B)^2}\right).
+\]
+Their signs differ precisely when $|B-C|<A<B+C$. This proves the
+classification, since the injective shape map commutes with conjugation.
+
+Finally $\mathcal F_w=0$ at the point in question, while
+$\mathcal G_w=-\frac32\sum_i m_iq_i^5\ne0$ by the Vandermonde
+determinant on the $3$ distinct squares. Indeed, vanishing would
+annihilate the nonzero vector $(m_iq_i)_i$ by the rows of powers
+$0,1,2$ of these squares. Also
+\[
+ \mathcal F_\xi=\frac32\sum_i m_i a_iq_i
+ =\frac32(a_3-a_1)q_1 A\left(\frac{r}{\bar r^3}-1\right).
+\]
+Vanishing would imply $r^4=1$. The values $\pm1$ are excluded by
+distinctness of the squares, and $r=\pm i$ would make
+$(A\pm iB)^4=C^2(A^2+B^2)$ positive real, impossible for $A,B>0$.
+This proves simplicity. Conjugation exchanges $(z,w)$ with
+$(\bar w,\bar z)$, giving the second point and the asserted counts.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=5cm,font=\small]
+\draw[gray!65] (0,0)--(1,0);
+\draw[gray!65,dashed] (0,0)--(0.4968,0.1984)--(1,0)--(0.4968,-0.1984)--cycle;
+\fill (0,0) circle (3.2pt) node[left=3pt] {$16$};
+\fill (1,0) circle (1.6pt) node[right=3pt] {$1$};
+\fill[magenta!74!black] (0.8,0) circle (2.6pt) (0.4968,0.1984) circle (2.6pt) (0.4968,-0.1984) circle (2.6pt);
+\node[align=left,text width=7.2cm,anchor=west] at (1.35,0)
+{The $3$ exceptional shapes for the masses $16,10,1$. With the first and third bodies at the black dots, the second body, of mass $10$, sits at one of the $3$ colored points. Here $16>10+1$, so only one shape is collinear.};
+\end{tikzpicture}
+\end{center}
+
+The $3$ exceptional values depend only on the masses. A moving
+triangle can therefore be studied by following a single complex
+function of time and recording its visits to those values.
+
+\begin{thm}
+Under the same assumptions, along a collision-free planar Newtonian
+motion, every isolated visit to
+an exceptional shape produces $2$ conjugate poles. Their order is $1$
+if $\dot s\ne0$ and $2$ if $\dot s=0$ at the visit.
+\end{thm}
+
+\begin{proof}
+The implicit function theorem gives an analytic branch $(\xi,w)$ near
+the visit. On the exceptional locus $s=s_*$ the branch satisfies
+$\xi=0$, and differentiation there gives
+\[
+ d\xi=-\frac{\sum_i m_iq_i^3\,db_i}{3\sum_i m_i a_iq_i}
+ =-\frac{Bq_2^3(b_3-b_1)}{3\sum_i m_i a_iq_i}\,ds .
+\]
+The terms in $db_1$ and in $d(b_3-b_1)$ cancel, by the $2$ equations
+at $\xi=0$ and the relations $b_i=w-q_i^{-2}$. Here one can vary the
+$a_i,b_i$ independently in a complex neighborhood,
+since the equations at $\xi=0$ involve only the $b_i$. Thus $\xi$ is
+$s-s_*$ times a nonvanishing analytic factor.
+
+If $\dot s=\ddot s=0$ at the visit, the velocities and accelerations
+are each complex affine functions of the positions, by differentiating
+$b_2-b_1=s(b_3-b_1)$ twice. In barycentric coordinates the constant
+terms vanish. Denote the centered positions at the visit by $p_i$.
+The initial velocities and accelerations then have the form
+$\alpha p_i,\beta p_i$. Rotation covariance and homogeneity of Newton's
+force give a solution $b_i(t)=\lambda(t)p_i$ in these coordinates,
+where $\ddot\lambda=\beta\lambda/|\lambda|^3$, with initial values
+$1,\alpha$ for $\lambda,\dot\lambda$. Uniqueness forces constant shape,
+contradicting isolation. This leaves exactly the stated orders.
+\end{proof}
+
+Both orders occur in the following example, where the $3$ bodies lie
+on the real axis, with shape $s_*=4/5$, and where the $q_i$ are taken
+at $w=0$.
+\begin{center}
+\begin{tabular}{|l|c|c|c|}
+\hline
+$i$&$1$&$2$&$3$\\ \hline
+mass $m_i$&$16$&$10$&$1$\\ \hline
+position $a_i$&$-16$&$-4$&$-1$\\ \hline
+$q_i$&$1/4$&$-1/2$&$1$\\ \hline
+acceleration from rest&$133/1800$&$0$&$-266/225$\\ \hline
+\end{tabular}
+\end{center}
+The $2$ moments vanish and $\sum_i m_i a_iq_i=-45$.
+With initial velocities $(0,0,1)$ the differential formula gives $\dot\xi(0)=1/135$. Consequently
+\[
+ z(t)=\frac{135}{t}+O(1),\qquad w(t)\longrightarrow0.
+\]
+Release the same masses from rest, with the initial accelerations of the table. Thus $\dot s(0)=0$ and
+$\ddot s(0)=931/15000$, giving $z(t)=-216000/(931t^2)+O(1)$. Here the motion from rest is even in time. In both experiments the
+$3$ masses remain separated near time zero while the finite complex
+count passes from $34$ to $32$ and back to $34$. The continuation in
+\texttt{zeros\_checks.py} indeed loses $2$ zeros at the shape $4/5$
+and none at a nearby shape.
+
+\section{A divisor identity for the zeros}
+
+Project the compact zeros to $(z,w)$ with multiplicities and divide by
+$D_N$ to obtain $\nu_N$. Eliminating the last mass from the $2$
+equations puts all zeros on a curve. On it we can compare the zeros
+of a meromorphic function with its poles, whose positions are known.
+Write $\pi=(\pi_z,\pi_w)$ for the projection of the product of the
+$2$ square-root curves onto $P^1\times P^1$, before the
+simultaneous sign quotient. Each factor has degree $M=2^{N-1}$. Put
+\[
+ H=\sum_{i<N}m_i(u_i^2v_N^2-u_N^2v_i^2)
+                  \prod_{j\ne i,N}u_j^3v_j^3,\qquad
+ f=\frac{F}{\prod_{j<N}u_j^3v_j}
+   =m_N+\sum_{i<N}m_i\frac{u_N^3v_N}{u_i^3v_i}.
+\]
+Here $[H]$ denotes the divisor of the section $H$, including its
+multiplicities. We take $dd^c=(i/\pi)\partial\bar\partial$, so that
+$dd^c\log|z|=\delta_0$ in one variable. Define
+\[
+ \sigma_N=\frac1{N-1}\sum_{i<N}\delta_{a_i},\qquad
+ \rho_N=\frac{9\sum_{i,j<N}\delta_{(a_i,b_j)}
+                   -\sum_{i<N}\delta_{(a_i,b_i)}}{(N-1)(9N-10)}.
+\]
+Thus $\rho_N$ has marginals $\sigma_N,\overline{\sigma_N}$, where the bar
+denotes image under complex conjugation.
+
+\begin{center}
+\begin{tikzpicture}[x=.62cm,y=.62cm,font=\small]
+\draw[gray!65,->] (0.3,0.3)--(6.2,0.3) node[right] {$a_i$};
+\draw[gray!65,->] (0.3,0.3)--(0.3,6.2) node[above] {$b_j$};
+\foreach \i in {1,...,5} \foreach \j in {1,...,5} {
+ \ifnum\i=\j \node[magenta!74!black] at (\i,\j) {$8$};
+ \else \node[blue!80!black] at (\i,\j) {$9$}; \fi}
+\node[align=left,text width=8.2cm,anchor=west] at (7.4,3.2)
+{The measure $\rho_N$ for $N=6$. Each pair of sites $(a_i,b_j)$ with $i,j<N$ carries the weight $9$, or $8$ when $i=j$, for a total of $(N-1)(9N-10)$. These weights will appear as the pole orders of a function along a curve, and the zeros of that function are the compact zeros.};
+\end{tikzpicture}
+\end{center}
+
+\begin{prop}
+For distinct sites we have
+\[
+ \nu_N-\rho_N=dd^c T_N,\qquad
+ T_N=\frac{\pi_*(\log|f|\,[H])}{M D_N}.
+\]
+Each projection of $[H]$ to a projective line is finite of degree
+$M^2(3N-4)/2$, with multiplicities.
+\end{prop}
+
+\begin{proof}
+The bidegree of $H$ is $(3N-4,3N-4)$. On $u_i=0$, for $i<N$, its
+restriction is a nonzero constant times
+$v_i^2\prod_{j\ne i,N}v_j^3$, with the analogous formula on $v_i=0$.
+In particular there are no vertical components. Indeed, testing on
+$v_i=0$ leaves only the candidates $u_j=0$ with $j<N$, and the first
+restriction excludes them. The same holds horizontally. The degree
+formula follows since a hyperplane on either square-root curve has
+degree $M/2$.
+
+The polynomial identity
+\[
+ u_N v_N H=G\prod_{j<N}u_j^2-F\prod_{j<N}v_j^2
+\]
+identifies the zeros of $f$ on $[H]$ away from the coordinate divisors
+with the equilibria there, including local intersection multiplicities.
+This includes the points at infinity. On $[H]$ above $u_N=0$ or $v_N=0$
+the denominator of $f$ is nonzero and $f=m_N$. The equilibria off the
+coordinate divisors are finite by the compact count, so $f$ cannot
+vanish identically on a component.
+
+It remains to examine $u_i=v_j=0$ with $i,j<N$. For $i\ne j$ take
+$s=u_i,t=v_j$ in local affine square-root coordinates. Dividing by the
+nonvanishing factors, the equation of $H$ becomes
+\[
+ A(s,t)t^3+B(s,t)s^3+s^3t^3R(s,t)=0,\qquad
+ A(0,0)=-m_i u_N^2/v_i,\quad B(0,0)=m_j v_N^2/u_j,
+\]
+where the displayed coefficients are evaluated at the corner. There
+are $3$ smooth branches with distinct nonzero finite slopes, as seen
+by substituting $t=cs$ and applying the implicit function theorem. On
+each branch $f$ has a pole of order $3$ from the $i$-th summand,
+whereas the $j$-th has order one. At $i=j$ the corresponding equation is
+\[
+ m_i(v_N^2s^2-u_N^2t^2)+s^3t^3R(s,t)=0.
+\]
+There are $2$ smooth branches with distinct nonzero finite slopes and
+$f$ has a pole of order $4$ on each. This gives pole lengths $9$ and
+$8$ respectively. Each pair $(a_i,b_j)$ has $M^2/4$ lifts before
+taking the quotient. Since $M D_N=M^2(N-1)(9N-10)/4$, the normalized
+pole measure is $\rho_N$. The zero measure is $\nu_N$, since each
+equilibrium orbit has $M$ lifts. Applying the one-variable
+Poincar\'e--Lelong formula on the normalizations of the components,
+with their multiplicities, and pushing forward proves the assertion.
+\end{proof}
+
+The polynomial identity, the initial forms at the corners and the
+total pole weight are verified in exact arithmetic for $2\le N\le5$
+by the script \texttt{maxwell\_checks.py}, which also checks the
+numbers of the fold and of the poles of the previous sections.
+
+We use chordal distance $d$ on the sphere and the probability area
+form $\omega$ with $dd^c\log d(\,\cdot\,,a)=\delta_a-\omega$. After a
+common rescaling of the masses, let $L\ge 2N$ be an upper bound for
+\[
+ 1+|a_i|,\qquad |a_i-a_j|^{-1}\ (i\ne j),\qquad m_i,\qquad m_i^{-1}.
+\]
+We write $\log^\pm r=\max(0,\pm\log r)$.
+
+\begin{lem}
+With $p=\pi_z$ or $\pi_w$ one has
+\[
+ \frac1{M D_N}\int_{[H]}\log^+|f|\,p^*\omega
+       =O\left(\frac{\log L}{N}\right).
+\]
+Put $g_z=(\pi_z)_*(\log|f|\,[H])/(M D_N)$, the normalized sum over a
+fiber, viewed as a locally integrable function. For each $i<N$ the
+function
+\[
+ g_z(z)+\frac{\log d(z,a_i)}{N-1}
+\]
+extends continuously at $a_i$ with value $O((\log L)/N)$. Also
+$g_z(a_N)=O((\log L)/N)$. The same statements hold for $g_w$ at the
+$b_i$.
+\end{lem}
+
+\begin{proof}
+Choose homogeneous representatives of unit norm on the base lines
+and write $A_i=u_i^2$, $B_i=v_i^2$ in these representatives. Thus
+$|A_i|=(1+|a_i|^2)^{1/2}d(z,a_i)$ and similarly for $B_i$. Put
+\[
+ \alpha=\min(1,\min_{i<N}|A_i|),\qquad
+ \beta=\min(1,\min_{i<N}|B_i|).
+\]
+On $H=0$ off the corners we claim that $\alpha/\beta$ and its
+reciprocal are bounded by a fixed power of $L$. It suffices to
+consider $\alpha<L^{-C}\beta$ with $C$ sufficiently large. If
+$|A_i|=\alpha$, separation gives $|A_j|\ge L^{-O(1)}$ for every
+$j\ne i$, including $N$. Consequently
+$|A_i B_N-A_N B_i|\ge |A_N B_i|/2$. In the equation
+\[
+ \sum_{j<N}m_j\frac{A_jB_N-A_N B_j}{u_j^3v_j^3}=0
+\]
+the $i$-th term has modulus at least $L^{-O(1)}\alpha^{-3/2}$,
+while the sum of the others has modulus at most
+$L^{O(1)}\beta^{-3/2}$. This proves the claimed bound in one
+direction and symmetry gives the other.
+
+It follows that $\log^+|f|\le O(\log L)+2\log^-\alpha$, and also
+with $\beta$ in place of $\alpha$. The area of the union of $N$
+chordal disks of radius $r$ is at most $\min(1,Nr^2)$. Integration
+therefore gives $\int\log^-\alpha\,\omega=O(\log N)$ on the first
+sphere, and similarly on the second. The projection degrees give the
+first estimate.
+
+At a corner all nonzero square-root coordinates in the affine
+representatives and their reciprocals are bounded by a power of $L$.
+The formulas in the preceding proof give the same bounds for the
+nonzero slopes and their reciprocals, hence for the leading Laurent
+coefficients of $f$ and their reciprocals in the parameter $s$.
+Since $s^2=z-a_i$, summing the logarithms over the fiber gives
+the stated singular part by the first marginal of $\rho_N$. The
+constant remaining per sheet is $O(\log L)$, including the change to
+chordal distance. After normalization the bound is $O((\log L)/N)$.
+At $a_N$ use $f=m_N$. Interchanging the projections gives the same
+estimates since the slopes are nonzero and finite.
+\end{proof}
+
+\section{The limit for a planar cloud}
+
+For a probability measure $\lambda$ on the sphere set
+\[
+ U_\lambda(z)=\int\log d(z,y)\,d\lambda(y).
+\]
+The following theorem uses the empirical distribution by number of
+sites, namely $\mu_N=N^{-1}\sum_{i=1}^N\delta_{a_i}$. The masses may vary with $N$.
+\begin{center}
+\begin{tabular}{|c|l|c|}
+\hline
+measure&description&space\\ \hline
+$\mu_N$&the $N$ sites, with equal weights&$P^1$\\ \hline
+$\sigma_N$&the sites other than the last one&$P^1$\\ \hline
+$\nu_N$&the $D_N$ compact zeros, projected to $(z,w)$&$P^1\times P^1$\\ \hline
+$\lambda_N$&first marginal of $\nu_N$&$P^1$\\ \hline
+$\rho_N$&pairs of sites, with weights $9$ and $8$&$P^1\times P^1$\\ \hline
+\end{tabular}
+\end{center}
+These are the probability measures which enter the statement and its
+proof, the last one being the pole measure of the previous section.
+
+\begin{thm}
+Assume the sites lie in a fixed bounded disk, with
+\[
+ \sup_N\frac1{N^2}\sum_{i\ne j}\frac1{|a_i-a_j|}<\infty,
+ \qquad
+ \log\frac{\max_i m_i}{\min_i m_i}=o(N).
+\]
+Suppose $\mu_N$ converges weakly to $\mu$. Assume there is an open set
+$\Omega\subset{\rm supp}\,\mu$ with $\mu(\Omega)=1$, on which
+either $U_\mu$ is continuous or area measure is absolutely continuous
+with respect to $\mu$. Then
+\[
+ \nu_N\ \longrightarrow\ \mu\otimes\bar\mu
+\]
+weakly on $P^1\times P^1$.
+\end{thm}
+
+\begin{proof}
+The energy bound gives separation at least $cN^{-2}$. After rescaling
+the largest mass to one we can therefore use $\log L=o(N)$.
+Denote by $\lambda_N$ the first marginal of $\nu_N$. Projecting the
+divisor identity gives $dd^c g_z=\lambda_N-\sigma_N$, so for a real
+constant $C_N$ we have
+\[
+ g_z=U_{\lambda_N}-U_{\sigma_N}+C_N.
+\]
+Indeed the difference is harmonic on the sphere in the distributional
+sense. The upper estimate for the positive part of the logarithm gives
+$\int(g_z)^+\,\omega=o(1)$, hence $C_N\le o(1)$ by rotation invariance.
+At $a_i$, $i<N$, the logarithmic singularity of the source measure can
+be removed explicitly. The lemma gives, uniformly,
+\[
+ U_{\lambda_N}(a_i)+C_N=
+       \frac1{N-1}\sum_{j<N,\ j\ne i}\log d(a_i,a_j)+o(1).
+\]
+There are no projected zeros over $a_i$ by the corner calculation.
+Averaging this equality over $i<N$ bounds $C_N$ below, since the
+left potential is nonpositive and the averaged logarithmic energy is
+bounded by the assumed inverse-distance energy.
+
+Pass to a subsequence on which $\lambda_N$ tends weakly to $\lambda$
+and $C_N\to C$. We claim that
+\[
+ U_\lambda+C\ge U_\mu\qquad \mu\text{-almost everywhere}.
+\]
+Multiply the preceding node identity by $\psi(a_i)/(N-1)$ and sum,
+where $\psi$ is any continuous function satisfying $\psi\ge0$. On the left,
+truncating the logarithm from below at $-R$, passing to the limit,
+then letting $R$ tend to infinity gives an upper bound on the limit
+superior by $\int\psi(U_\lambda+C)\,d\mu$. On the right the limit is
+$\int\psi U_\mu\,d\mu$. Indeed, for fixed $R$ the omitted diagonal
+costs at most $R\|\psi\|_\infty/(N-1)$ in the truncated sum. For the
+off-diagonal tail use
+\[
+ |\log r|\,{\bf 1}_{r<e^{-R}}\le R e^{-R}/r\qquad(R\ge1)
+\]
+and comparability of Euclidean and chordal distances on the disk.
+The limiting measure has finite inverse-distance energy by the same
+truncation argument applied first to the bounded truncations of
+$1/|z-y|$. This proves the claim.
+
+Weak convergence of probabilities on the sphere
+implies $L^1(\omega)$ convergence of their logarithmic potentials. For
+fixed truncation this follows from continuity, and the truncation
+error in $L^1$ tends to zero uniformly in the source point by rotation
+invariance. Consequently $g_z$ converges in $L^1$ to
+$U_\lambda-U_\mu+C$, which is nonpositive area-almost everywhere
+by the positive-part bound. If $U_\mu$ is continuous on $\Omega$,
+upper semicontinuity of $U_\lambda$ extends the previous claim to
+every point of $\Omega$, since each neighborhood there has positive
+$\mu$ mass. Under the alternative assumption the claim already holds
+area-almost everywhere there. In either case $g_z\to0$ in
+$L^1(\Omega,\omega)$, and the conclusion holds for the full sequence
+by subsequence compactness.
+
+Writing $\bigl|\log |f|\bigr|=2\log^+|f|-\log|f|$ now yields
+\[
+ \frac1{M D_N}\int_{[H]\cap\pi_z^{-1}(\Omega)}
+               \bigl|\log |f|\bigr|\,\pi_z^*\omega=o(1).
+\]
+The same conclusion holds for $\pi_w$ on the conjugate open set
+$\Omega^*=\{\bar z:z\in\Omega\}$. For a smooth test function compactly
+supported in $\Omega\times\Omega^*$ the absolute value of its pulled
+back $dd^c$ on the curve is bounded by a constant times
+$\pi_z^*\omega+\pi_w^*\omega$. The divisor identity thus gives
+$\int\varphi\,d(\nu_N-\rho_N)\to0$ for every such test function.
+The explicit measures $\rho_N$ converge to $\mu\otimes\bar\mu$.
+Since this probability gives full mass to the open product, every
+subsequential weak limit of $\nu_N$ agrees with it globally.
+\end{proof}
+
+\begin{cor}
+On a compact time interval, suppose the boundedness and energy
+hypotheses hold uniformly, the masses are fixed in time, and
+$\mu_N(t)$ converges uniformly in the weak topology to a weakly
+continuous family $\mu(t)$ satisfying the open-set hypothesis at each
+time. Then $\nu_N(t)$ converges uniformly in the weak topology to
+$\mu(t)\otimes\overline{\mu(t)}$.
+\end{cor}
+
+\begin{proof}
+If uniform convergence failed, a subsequence of offending times would
+converge to a time $t_0$. The theorem applied along this subsequence
+with limiting site measure $\mu(t_0)$ gives a contradiction.
+\end{proof}
+
+For masses bounded above and below by positive multiples of $1/N$,
+the energy assumption follows from a uniform bound on the magnitude
+of the Newtonian potential energy. The corollary assumes convergence
+of the sites and makes no assertion about the existence of a
+continuum limit for their equations of motion.
+
+The product law rests on the factorization of the planar squared
+distance into $2$ linear factors. In space the corresponding quadratic
+form is irreducible, and both the compactification and the large $N$
+question require a separate study.
+
+\section{A rate for quasi-uniform clouds}
+
+A direct use of the mean-value inequality gives a comparison with
+the empirical product measure before any limiting density is chosen.
+We use the bounded Lipschitz distance $d_{\rm BL}$, testing against
+functions of supremum norm and Lipschitz constant at most one for the
+product chordal metric.
+
+\begin{prop}
+Let $\Omega$ be a fixed bounded Lipschitz domain in the plane, and
+let all sites lie in its closure. Assume their separation is at least
+$c/\sqrt N$, every point of $\Omega$ is within $C/\sqrt N$ of a site,
+and $\max_i m_i/\min_i m_i\le N^A$ with fixed $c,C,A>0$. Then
+\[
+ d_{\rm BL}(\nu_N,\mu_N\otimes\overline{\mu_N})
+       =O_{\Omega,c,C,A}\left(\left(\frac{\log N}{N}\right)^{1/3}\right)
+\]
+as $N\to\infty$, uniformly in the choice of sites and masses under these bounds.
+\end{prop}
+
+\begin{proof}
+Take $L$ polynomial in $N$ and the Euclidean disks $B_i$ centered at
+$a_i$ of radius $2C/\sqrt N$. These cover $\Omega$ with bounded
+overlap and contain boundedly many sites each, by separation. On
+$B_i$ the function
+\[
+ g_z(z)+\frac1{N-1}\sum_{j<N,\ a_j\in B_i}\log|z-a_j|
+\]
+is subharmonic, since its distributional Laplacian is positive or zero.
+Use its subharmonic representative. At the center its value is
+$O((\log N)/N)$ by the lemma and separation, also when $i=N$.
+For large $N$ all the added terms are nonpositive throughout $B_i$.
+The mean-value inequality thus bounds the Euclidean average of
+$g_z$ on each disk below by $-O((\log N)/N)$. Summing the resulting
+bounds for the negative parts, using bounded overlap and the global
+positive-part bound, gives
+$\int_\Omega |g_z|\,\omega=O((\log N)/N)$. Here Euclidean and spherical
+area are uniformly comparable on the disks. As in the previous proof,
+the estimate also holds for the normalized integral of $\bigl|\log |f|\bigr|$
+against $\pi_z^*\omega$ above $\Omega$. The same argument applies to
+the second projection. Hence, for smooth tests supported compactly
+in the open product,
+\[
+ \left|\int\varphi\,d(\nu_N-\rho_N)\right|
+     \le C'\frac{\log N}{N}\|\varphi\|_{C^2}.
+\]
+
+For $N^{-1/2}\le\delta\ll1$ take a smooth cutoff $0\le\chi\le1$,
+compactly supported in the open product, equal to one beyond distance
+$3\delta$ from its boundary inside the product, with derivatives of
+orders $1$ and $2$ bounded by $O(\delta^{-1})$ and $O(\delta^{-2})$.
+One obtains it by mollifying the indicator of the region at distance
+greater than $2\delta$ from the boundary. The proportion of sites
+within $3\delta$ of $\partial\Omega$ is $O(\delta)$, by packing
+disjoint disks of radius $c/(3\sqrt N)$ in a boundary strip of area
+$O(\delta)$. The marginal formulas thus give
+$\int(1-\chi)\,d\rho_N=O(\delta)$. Testing with $\chi$ implies
+\[
+ \int(1-\chi)\,d\nu_N=O\left(\delta+\frac{\log N}{N\delta^2}\right).
+\]
+A bounded Lipschitz test can be mollified on the bounded coordinate
+region at scale $\delta$ with uniform error $O(\delta)$. Multiplying
+the smoothed test by $\chi$ gives $C^2$ norm $O(\delta^{-2})$.
+The preceding $2$ estimates bound the total error by
+$O(\delta+(\log N)/(N\delta^2))$. Finally $\rho_N$ differs from
+$\mu_N\otimes\overline{\mu_N}$ in total variation by $O(1/N)$.
+Choosing $\delta=((\log N)/N)^{1/3}$ proves the result.
+\end{proof}
+
+
+\section{Random sites and a random mass}
+
+Let us spell out $2$ probabilistic consequences. In the first one
+randomness is a convenient way of obtaining the required energy bound.
+In the second one, a little randomness in the mass of just one body
+removes the condition on the interior of the support.
+
+\begin{thm}
+Let the sites be the first $N$ terms of an independent identically
+distributed sequence of law $\mu$ with bounded density in a bounded
+disk. Suppose the interior of the support has full $\mu$ measure.
+Then, almost surely,
+\[
+ \nu_N\longrightarrow\mu\otimes\bar\mu
+\]
+for every sequence of mass lists with subexponential mass
+ratios. In particular all the masses can be equal.
+\end{thm}
+
+\begin{proof}
+The empirical measures converge almost surely by the strong law applied
+to a countable dense family of continuous functions. The kernel
+$|a-b|^{-1}$ is integrable against $\mu\otimes\mu$, by integration in
+polar coordinates. Hence the strong law for $U$-statistics of Hoeffding
+\cite{Hoeffding} gives
+\[
+ \frac1{N^2}\sum_{i\ne j}\frac1{|a_i-a_j|}
+       \longrightarrow \iint\frac{d\mu(a)d\mu(b)}{|a-b|}
+\]
+almost surely. The bounded density gives continuity of the logarithmic
+potential by truncation, since the local integral of the absolute
+logarithm over a disk of radius $r$ is $O(r^2(1+|\log r|))$ for small $r$.
+The deterministic theorem now applies on an event independent of all
+mass choices.
+\end{proof}
+
+For the second result take deterministic sites and use the quantity
+$L$ of the logarithmic estimate for the masses before the last one is
+randomized. There is no density or energy condition on the limit.
+
+\begin{thm}
+Assume $\mu_N\to\mu$ weakly on $P^1$, and $\log L=o(N)$.
+Replace $m_N$ by $m_N+\varepsilon_N X$ where $X$ is uniform on $[0,1]$,
+$0<\varepsilon_N\le1$ and $\log(1/\varepsilon_N)=o(N)$. Then
+\[
+ \nu_N\longrightarrow\mu\otimes\bar\mu
+\]
+almost surely. The same $X$ can be used for every $N$.
+\end{thm}
+
+\begin{proof}
+The curve $H=0$ is independent of the last mass. The meromorphic
+function on it becomes $f+\varepsilon_N X$. For $0<\gamma<1$ and every
+$c\in\mathbb C$,
+\[
+ \int_0^1\exp\big(\gamma\log^-|c+\varepsilon_N x|\big)\,dx
+       \le 1+\frac{2\varepsilon_N^{-\gamma}}{1-\gamma}.
+\]
+Indeed the singular part is largest up to this bound when the
+translated interval meets zero on the real axis. Use the probability
+obtained by dividing $(\pi_z^*\omega+\pi_w^*\omega)|_{[H]}$ by its
+mass $M^2(3N-4)$, and let $Y_N$ be the average of
+$\log^-|f+\varepsilon_N X|$ for this probability. Jensen's inequality
+and integration give the same bound for $E(\exp(\gamma Y_N))$.
+For any $\eta>0$ the probabilities of $Y_N>\eta N$ are summable.
+Thus $Y_N/N\to0$ almost surely. The ratio $M^2(3N-4)/(MD_N)$ is
+$O(1/N)$. Together with the positive-part bound, with $L$ enlarged
+by a factor of at most $2$, this proves the required vanishing of the
+normalized absolute logarithm over the whole curve. The divisor identity
+and smooth approximation give the conclusion.
+\end{proof}
+
+For example, the sites can be equally spaced around a circle, and a
+single mass can be perturbed by $e^{-\sqrt N}X$. The almost sure
+conclusion for these frozen configurations uses independence of the
+sites from the perturbation. If one changes a mass in an interacting
+system, the later positions can depend on that same perturbation.
+
+The $3$ versions of the product law obtained so far compare as
+follows, the mass ratios being subexponential in all cases.
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+sites&assumption on the limit $\mu$&conclusion\\ \hline
+bounded energy&regular on an open set of full mass in its support&$\nu_N\to\mu\otimes\bar\mu$\\ \hline
+independent samples&bounded density, full mass on the interior&almost surely\\ \hline
+$\log L=o(N)$&none, with one random mass&almost surely\\ \hline
+\end{tabular}
+\end{center}
+We do not know whether the condition on the interior of the support
+is needed in the deterministic theorem. A test case is given by $N$
+equal masses at the vertices of a regular polygon with $N$ sides,
+where $\mu$ is the uniform law on a circle. By the above the product
+law holds there as soon as one mass is perturbed at random, at a
+subexponential scale. Without perturbation our proof would need to
+know that the function $f$ is not exponentially small on a substantial
+part of the curve $[H]$, and potential theory alone does not decide.
+Indeed for the uniform law on a circle the inequalities obtained in
+the proof hold for every rotation invariant candidate for the limit
+of the first marginals.
+
+\section{Geometry and light satellites}
+
+Take $2$ independent samples $A,B$ of the limiting site distribution
+in the plane. What does our result mean in the original coordinates?
+Let $J$ be counterclockwise rotation through a right angle. Identify
+a point of $\mathbb C^2$ with a pair of real vectors by writing
+$(x,y)=P+iQ$, with $P,Q\in\mathbb R^2$.
+
+\begin{prop}
+Suppose $\nu_N\to\mu\otimes\bar\mu$ with $\mu$ a probability on the
+finite plane. The fraction of zeros at infinity tends to zero.
+For a uniformly chosen finite zero with its multiplicity and sheet,
+the limiting joint law of $(P,Q)$ is the law of
+\[
+ \left(\frac{A+B}{2},\frac{J(B-A)}{2}\right)
+\]
+for independent $A,B$ of law $\mu$.
+\end{prop}
+
+\begin{proof}
+The limit gives zero mass to the closed set at infinity. On the finite
+chart the inverse transformation is continuous and gives
+$x=(A+\bar B)/2$ and $y=(A-\bar B)/(2i)$. Separating real and imaginary
+parts gives the result.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\draw[thick,gray!70] (0,0)--(4.4,1.2);
+\draw[blue!80!black,->,very thick] (2.2,.6)--(1.6,2.8);
+\draw[gray] (2.49,.679)--(2.411,.969)--(2.121,.89);
+\fill[magenta!75!black] (0,0) circle(2.2pt) node[above left] {$A$};
+\fill[magenta!75!black] (4.4,1.2) circle(2.2pt) node[above right] {$B$};
+\fill (2.2,.6) circle(1.9pt) node[below] {$P$};
+\node[blue!80!black] at (1.45,1.72) {$Q$};
+\node[align=left,text width=7.1cm,anchor=west] at (5.5,1.45)
+{The real part is a midpoint. The imaginary part is perpendicular to the segment joining the samples and has half its length. Exchanging the samples gives the conjugate zero.};
+\end{tikzpicture}
+\end{center}
+
+Thus for a diffuse cloud the proportion of zeros on the physical
+plane tends to zero. More precisely, counting finite zeros with
+multiplicities, we have
+\[
+ \lim_{\delta\downarrow0}\limsup_{N\to\infty}
+ \frac1{D_N}\#\{ |Q|\le\delta\}=0
+\]
+whenever $\mu$ has no atoms. This follows by the closed-set inequality
+and $\mathbb{P}(A=B)=0$. A statement about
+this proportion gives little information on the much smaller count of
+physical equilibria.
+
+Here is a second way to see the origin of the ordered pairs. Suppose
+one body has mass $1$, and $N-1$ satellites have masses
+$\varepsilon c_i$. This time we take the small-mass limit
+at fixed $N$ first.
+
+\begin{prop}
+Fix the sites, take the heavy body at $a_N$, and let $\varepsilon>0$
+be small enough. For any $2$ distinct satellite indices $i,j<N$,
+exactly $9\cdot 2^{N-3}$ zeros approach $(a_i,b_j)$ as
+$\varepsilon\to0$, with $z-a_i$ and $w-b_j$ of order
+$\varepsilon^{2/3}$. For any satellite index $i<N$, exactly $2^N$
+zeros approach $(a_i,b_i)$, with $z-a_i$ and $w-b_i$ of order
+$\varepsilon^{1/2}$, and exactly one of them is physical. All these
+zeros are simple, and there are no others. In particular the zeros
+near pairs of distinct satellites form a fraction $1-8/(9N-10)$ of
+the total.
+\end{prop}
+
+\begin{proof}
+On the $2$ square-root curves at the corner $u_i=v_j=0$ put
+$u_i=\varepsilon^{1/3}S$ and $v_j=\varepsilon^{1/3}T$.
+Divide $F,G$ by the full products of the respective denominators off
+the corner. On compact sets with $ST\ne0$ the $2$ equations tend to
+\[
+ \frac{1}{u_N^3v_N}+\frac{c_i}{S^3v_i}=0,\qquad
+ \frac{1}{u_Nv_N^3}+\frac{c_j}{u_j T^3}=0,
+\]
+with all unscaled coordinates evaluated at the corner. The other
+satellite terms are $O(\varepsilon^{2/3})$ or smaller. These independent
+cubics give $9$ simple solutions by the implicit function theorem in
+$\varepsilon^{1/3}$. Each corner has $M^2/4$ lifts and the group acts
+freely on the perturbed zeros. The count is $9M/4$ per ordered pair.
+
+At a diagonal corner $u_i=v_i=0$ put instead
+$u_i=\varepsilon^{1/4}S$ and $v_i=\varepsilon^{1/4}T$. The limiting
+equations are now
+\[
+ \frac{1}{u_N^3v_N}+\frac{c_i}{S^3T}=0,\qquad
+ \frac{1}{u_Nv_N^3}+\frac{c_i}{ST^3}=0,
+\]
+and the other satellite terms are $O(\varepsilon)$. Dividing gives
+$S^2/T^2=u_N^2/v_N^2$, and each of the $2$ values of $S/T$ leaves $4$
+values of $T$. These $8$ solutions are simple, since the Jacobian of
+$(S,T)\to(S^3T,ST^3)$ is $8S^3T^3$. With $M^2/4$ lifts and a free
+action on the perturbed zeros, the count is $2M$ per satellite. Now
+\[
+ (N-1)(N-2)\frac{9M}4+(N-1)2M=\frac M4(N-1)(9N-10)=D_N,
+\]
+so all zeros have been found. A physical zero has $v_k=\bar u_k$ for
+all $k$. With $T=\bar S$ the limiting equations at the diagonal corner
+reduce to $S^2=-\sqrt{c_i}\,u_N^2$. This is one of the $8$ solutions, up
+to the sign of $(S,T)$, which does not change the zero. It is real, hence
+so is the nearby simple zero, and no other solution has $T=\bar S$.
+\end{proof}
+
+The physical zero near the satellite $i$ is thus close to the point
+\[
+ a_i-\sqrt{\varepsilon c_i}\,(a_i-a_N),
+\]
+between the satellite and the heavy body, where their attractions
+balance. The script \texttt{zeros\_checks.py} recovers the numbers
+$9\cdot2^{N-3}$ and $2^N$ for $N=4$ and satellite masses of order
+$10^{-6}$.
+
+In particular one can take $\varepsilon=\varepsilon_N$ sufficiently
+small that these branches are within $1/N$ of their limiting pairs.
+If the satellite distributions converge to $\mu$, this proves the
+product law directly in this regime. The conclusion holds uniformly
+on a compact interval for each fixed $N$ of the limiting problem
+provided the trajectories at $\varepsilon=0$ stay separated. Indeed
+the heavy body then moves freely and the satellites follow independent
+Kepler motions relative to it. Continuous dependence of the Newtonian
+solutions and the implicit function theorem on finitely many time
+charts give the required uniform choice of $\varepsilon_N$.
+
+
+
+The small-mass construction also gives paths in a cloud whose shape
+changes with time. We give an explicit scale so that the time interval
+can be fixed before passing to the limit. The different angular speeds
+of circular Kepler orbits provide the motion.
+
+\begin{thm}
+Place a body of mass $1$ at rest at the origin. Place $N-1$ satellites
+of mass $N^{-5}$ at points $p_j$ of the annulus $1\le |p|\le 2$, with
+initial velocity $ip_j/|p_j|^{3/2}$. Assume that the radii $|p_j|$ are
+pairwise distinct, differing by at least $c/N$ for a fixed $c>0$, and
+that the empirical satellite laws converge to $\mu$. On each fixed interval $I=[-T,T]$ the full Newtonian
+motion is collision-free for all sufficiently large $N$. Put
+\[
+ K_t(p)=p\exp(it/|p|^{3/2}).
+\]
+The empirical law of continuously followed complex zero paths converges
+weakly in $C(I,P^1\times P^1)$ to the law of
+\[
+ t\to (K_t(A),\overline{K_t(B)}),
+\]
+where $A,B$ are independent with law $\mu$. Any continuous enumeration
+respecting multiplicities gives this limit.
+\end{thm}
+
+\begin{proof}
+Use $0,K_t(p_j)$ as reference paths. They solve the equations with
+zero satellite masses. As long as each position differs from its
+reference by at most $c/(4N)$, the satellite separations are at least
+$c/(2N)$ and the distances to the heavy body are bounded below by
+$1/2$ for large $N$. The combined acceleration due to satellites on
+any one body is therefore $O(N^{-5}N^3)=O(N^{-2})$. The force from
+the heavy body is uniformly Lipschitz in the position errors on this
+region. Gronwall's inequality in the maximum norm for positions and
+velocities gives errors $O_T(N^{-2})$, closing the estimate by
+continuation in both time directions.
+
+Fix distinct satellite indices $i,j$ and put $\varepsilon=N^{-5}$.
+On a lift of $(a_i(t),b_j(t))$, denote the nonvanishing coordinates
+there by a superscript $0$. Choose continuous cube roots satisfying
+\[
+ S_0^3=-\frac{(u_N^0)^3v_N^0}{v_i^0},\qquad
+ T_0^3=-\frac{u_N^0(v_N^0)^3}{u_j^0}.
+\]
+Both moduli are bounded below by a positive constant and above by
+$C N^{1/6}$. In the local equations used in the previous proof set
+$u_i=\varepsilon^{1/3}S_0 s$ and $v_j=\varepsilon^{1/3}T_0 t'$, where
+$t'$ is a spatial parameter. On fixed small disks about any $2$
+cube roots of unity the base coordinates differ from the corner by
+$O(N^{-3})$. The other nonvanishing square roots vary by relative
+$O(N^{-2})$ since their squares have modulus at least $c' /N$ there.
+
+Divide each equation by its heavy-body term at the corner. The $2$
+expressions are then $1-s^{-3}+o(1)$ and $1-(t')^{-3}+o(1)$ uniformly.
+Indeed all satellite indices other than $i,j$ contribute in total
+$O(\varepsilon N^3)$, while the $j$ term in the first equation and
+the $i$ term in the second are $O(\varepsilon^{2/3}N^{3/2})$.
+The estimates also hold on slightly larger disks. Each product of
+disks contains one simple zero for large $N$, by invariance of the
+local degree under a small holomorphic perturbation. The limiting
+zero has multiplicity one, and holomorphic local multiplicities are
+positive. All choices of signs and roots can be continued along $I$.
+
+Consequently, for each ordered pair, $9M/4$ paths stay uniformly
+within $O_T(N^{-2})$ of the path $(K_t(p_i),\overline{K_t(p_j)})$. The different
+corner neighborhoods are disjoint and these branches are simple.
+The remaining fraction is $8/(9N-10)$. The ordered-pair empirical
+measure with the diagonal omitted converges to $\mu\otimes\mu$.
+Applying the continuous Kepler path map to this measure proves the
+claim, since the comparison paths range over a compact set.
+\end{proof}
+
+For example, take $|p_j|=1+j/N$ and initial arguments
+$\pi\{j\sqrt{2}\}$, where braces denote fractional parts. Uniform
+distribution of the irrational rotation on each macroscopic block
+of indices gives the product of uniform radius on $[1,2]$ and uniform
+angle on $[0,\pi]$. This half-annulus shears immediately. Here the
+satellites carry asymptotically all the counting measure and a vanishing
+fraction of the total mass.
+
+\begin{center}
+\begin{tikzpicture}[x=.7cm,y=.7cm,font=\small]
+\foreach \t/\dx in {0/0,2/5.2} {
+ \draw[gray!65] (\dx,0) circle (1) (\dx,0) circle (2);
+ \fill (\dx,0) circle (2.2pt);
+ \foreach \j in {1,...,60} {
+  \pgfmathsetmacro{\r}{1+\j/60}
+  \pgfmathsetmacro{\f}{\j*1.41421356-floor(\j*1.41421356)}
+  \pgfmathsetmacro{\an}{180*\f+57.2958*\t/(\r^1.5)}
+  \fill[magenta!74!black] (\dx,0) ++(\an:\r) circle (1.3pt);}}
+\node[align=left,text width=6.6cm,anchor=west] at (8.4,0)
+{The example with $60$ satellites, at the times $0$ and $2$. The inner satellites turn faster. A typical complex zero follows $2$ satellites chosen independently, one for each coordinate.};
+\end{tikzpicture}
+\end{center}
+\section{A Newtonian disk and its zeros}
+
+The uniform-in-time theorem starts from information on the sites.
+Here we produce the sites themselves as exact solutions of the
+$N$-body problem. This yields a law on entire paths, keeping the
+choice of zero consistent at different times.
+
+We use the classical disk with density proportional to $\sqrt{R^2-r^2}$
+inside the rim $r=R$, called the Maclaurin disk. For the disk dynamics see Hansen \cite{Hansen}.
+Quadratic confinement and power-law interactions also occur in the
+work of Carrillo and Huang \cite{CH} and in related Riesz problems of
+Chafa\"i, Saff and Womersley \cite{CSW}. We include a direct argument
+for our normalization.
+
+For $N$ equal masses $1/N$ let $p_1,\ldots,p_N$ minimize
+\[
+ E_N(p)=\frac{1}{N^2}\sum_{i<j}\frac1{|p_i-p_j|}
+                  +\frac1{2N}\sum_i|p_i|^2
+\]
+over the plane. Such a minimizer exists by confinement and divergence
+at collisions. The positive interaction term is used to select initial
+data. Differentiating gives the attractive force identity
+\[
+ \frac1N\sum_{j\ne i}\frac{p_j-p_i}{|p_j-p_i|^3}=-p_i .
+\]
+Thus every minimizer is a central configuration.
+
+\begin{lem}
+All minimizers lie in a fixed disk independent of $N$. Their empirical
+measures converge to the probability $\mu_*$ of planar density
+\[
+ \rho_*(p)=\frac{3}{2\pi R^3}\sqrt{(R^2-|p|^2)_+},
+ \qquad R^3=\frac{3\pi}{4},
+\]
+and their normalized inverse-distance energies are bounded uniformly.
+\end{lem}
+
+\begin{proof}
+Keeping the other sites fixed, $p_i$ minimizes
+$|x|^2/2+N^{-1}\sum_{j\ne i}|x-p_j|^{-1}$. Its value is bounded by the
+average over the unit disk, uniformly in the other positions, since
+the singularity is integrable there and the kernel is bounded outside
+a unit neighborhood of its pole. This bounds both $|p_i|$ and the
+normalized energy.
+
+For a probability $\eta$ define the continuous problem by
+\[
+ E(\eta)=\frac12\iint\frac{d\eta(p)d\eta(q)}{|p-q|}
+                       +\frac12\int |p|^2\,d\eta(p).
+\]
+We first verify the minimizing property of $\mu_*$. Put
+$c=3/(2\pi R^3)$, so that polar integration gives total mass one.
+At a point $x$ of radius $r$, polar coordinates centered at $x$ cancel
+the kernel with the area factor. Combining opposite rays into a line,
+we integrate a semicircle on each chord. This gives
+\[
+ V(x)=\int\frac{d\mu_*(p)}{|x-p|}
+ =\frac{c\pi}{4}\int_0^{2\pi}(R^2-r^2\sin^2\theta)_+\,d\theta
+ \ \ge\ \frac{c\pi^2 R^2}{2}-\frac{c\pi^2}{4}r^2.
+\]
+There is equality for $r\le R$. Since $c\pi^2/4=1/2$, the sum
+$V(x)+|x|^2/2$ attains its minimum throughout the disk.
+
+For completeness the interaction energy of $\tau=\eta-\mu_*$ is
+strictly positive for $\tau\ne0$ if $E(\eta)$ is finite. Indeed,
+\[
+ \frac1{|p-q|}=\frac1{\sqrt\pi}
+      \int_0^\infty t^{-1/2}e^{-t|p-q|^2}\,dt .
+\]
+The cross integral is finite by boundedness of $V$, so the signed
+calculation is justified by absolute integrability. Each Gaussian
+energy is strictly positive by Fourier inversion, since the Fourier
+transform of a Gaussian is positive and the Fourier transform of
+a nonzero finite measure cannot vanish identically. Expanding
+$E(\eta)-E(\mu_*)$ now gives half this energy plus
+$\int(V+|p|^2/2)\,d\tau\ge0$. This proves uniqueness of the minimizer.
+
+Finally, evaluating $E_N$ on independent samples of $\mu_*$ and taking
+expectations gives $\limsup\min E_N\le E(\mu_*)$. Along any subsequence
+with empirical limit $\eta$, truncate the interaction at height $K$.
+Reinserting the diagonal costs $K/(2N)$. Weak convergence followed by
+$K\to\infty$ thus gives $\liminf\min E_N\ge E(\eta)$ along that
+subsequence. Compactness and uniqueness finish the proof.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=2.5cm,y=1.5cm,font=\small]
+\draw[gray!65,->] (0,0)--(1.8,0) node[right] {$|p|$};
+\draw[gray!65,->] (0,0)--(0,1.3);
+\draw[very thick,magenta!74!black] plot[domain=0:1.33,samples=70] (\x,{sqrt(1-(\x/1.3307)^2)}) -- (1.3307,0);
+\draw[gray!65] (1.3307,0)--(1.3307,-0.08) node[below] {$R$};
+\draw[gray!65] (0,1)--(-0.05,1) node[left] {$\rho_*(0)$};
+\node[align=left,text width=7.8cm,anchor=west] at (2.3,0.6)
+{The radial profile of the limiting density $\rho_*$. It is the shadow of a homogeneous ball of radius $R\simeq1.33$ on a plane, and it vanishes like a square root at the rim.};
+\end{tikzpicture}
+\end{center}
+
+Multiplication by a nonzero complex number rotates and dilates the
+plane. It gives a natural transport of every zero, even a multiple one.
+A central configuration moved by such a similarity $h(t)$ stays a
+solution of Newton's equations precisely when $h$ solves the Kepler
+problem in the plane. Each body then describes a conic, and the cloud
+keeps its shape. These are the homographic motions of the configuration.
+
+\begin{thm}
+Let $I$ be a compact real interval and let $h:I\to\mathbb C-\{0\}$
+satisfy $\ddot h=-h/|h|^3$. For any minimizing configurations as above,
+the motions $a_i(t)=h(t)p_i$ solve Newton's equations with masses $1/N$.
+Transport each zero of the minimizing configuration by
+$(z,w)\to(h(t)z,\overline{h(t)}w)$, retaining multiplicities.
+The empirical laws of the $D_N$ paths converge weakly on
+$C(I,P^1\times P^1)$ to the law of
+\[
+ t\to(h(t)A,\overline{h(t)B}),
+\]
+where $A,B$ are independent of law $\mu_*$.
+\end{thm}
+
+\begin{proof}
+The force at $h p_i$ is $-h p_i/|h|^3$ by the central configuration
+identity. The given transport multiplies each distance by $|h|$,
+preserving the equations. It extends to the projective charts and
+preserves the intersection multiplicities, since we can scale $u$
+and $v$ locally in affine representatives by square roots of $h$
+and $\bar h$, respectively.
+
+The preceding lemma and the deterministic product theorem give
+$\nu_N\to\mu_*\otimes\bar\mu_*$ for the minimizing configurations.
+The map sending a point of the compact product of spheres to its path
+under the given transport is continuous for the uniform metric, by
+compactness of $I$ and $\min_I|h|>0$. Pushforward proves the assertion.
+\end{proof}
+
+For $h(t)=e^{it}$ the disk rotates. Although every single-time limit
+is the same, the entire path remembers the angular velocity. A second
+choice is
+\[
+ h(t)=\left(1+\frac{3t}{\sqrt2}\right)^{2/3},\qquad t>-\sqrt2/3.
+\]
+This gives an expanding disk, and time reversal gives a contracting
+one up to collision. These examples apply to exact inverse-square
+forces at every $N$.
+
+In these examples the cloud keeps its shape, and in the annulus of
+the previous section the satellites are light. For moving clouds of
+comparable masses which change shape, we do not know under which
+hypotheses the law of a continued zero converges on paths to that of
+$(A(t),\overline{B(t)})$, for $2$ independent limiting body paths.
+Even a uniform limit at individual times does not identify this joint
+law. Correlations at $2$ times require a choice of continuation, and
+we will see in the last section that zeros can exchange their roles
+when a body passes near a balance point of the others.
+
+\section{Exchanging the physical zeros}
+
+Over the complexified sites every zero can be carried to every other
+one. A loop of real configurations is more constrained. Its permutation
+commutes with conjugation, and a physical zero stays physical as long
+as it is simple. Can such a loop exchange $2$ physical zeros? The
+Jacobian matrix of the physical field has trace $\sum_im_i/r_i^3>0$, so
+it never vanishes. Thus the standard local picture of an exchange, with
+$2$ nondegenerate critical points turning around an umbilic, is not
+available. We show that $3$ bodies nevertheless suffice.
+
+Take $2$ bodies of masses $m_1,m_2$ on the horizontal axis, at the
+points $-d_1$ and $d_2$, where $d_1,d_2>0$ and $m_1/d_1^2=m_2/d_2^2$.
+Their field vanishes only at the origin, where its derivative is
+$\kappa\,{\rm diag}(2,-1)$ with $\kappa=m_1/d_1^3+m_2/d_2^3$, by the
+formula used for the fold. Add a third body of mass
+$\varepsilon=\kappa\delta^3$ at the point $\delta\gamma$, with
+$\gamma\in\mathbb R^2$, and look for zeros of the form
+$\delta(\gamma+\eta)$. After division by $\kappa\delta$ the equation is
+\[
+ \big(2(\gamma_x+\eta_x),-(\gamma_y+\eta_y)\big)
+      =\frac{\eta}{|\eta|^3}+O(\delta),
+\]
+with an error which is uniform, together with its derivatives, on
+compact sets of pairs $(\gamma,\eta)$ with $\eta\ne0$. At $\delta=0$
+we can solve for $\gamma$, obtaining $\gamma=\Phi(\eta)$ where
+\[
+ \Phi(\eta)=\left(\eta_x\Big(\frac1{2|\eta|^3}-1\Big),
+            -\eta_y\Big(\frac1{|\eta|^3}+1\Big)\right).
+\]
+So in this tidal model the zeros attached to a position $\gamma$ of the
+light body are the preimages of $\gamma$ under an explicit map of the
+punctured plane.
+
+\begin{lem}
+The map $\Phi$ is proper, and its critical values lie in the $2$
+rectangles given by $|\gamma_x|<1$ and $1<|\gamma_y|<5/2$. Every other
+point has exactly $2$ preimages. Those of the origin are
+$(\pm2^{-1/3},0)$, and those of $(0,3)$ and of $(0,-3)$ lie on the
+vertical axis.
+\end{lem}
+
+\begin{proof}
+Clearly $|\Phi(\eta)|\to\infty$ when $\eta$ tends to $0$ or to infinity.
+Put $t=|\eta|^{-3}$ and let $\theta$ be the polar angle of $\eta$. A
+direct computation gives
+\[
+ \det D\Phi=1+t^2+t\Big(2-\frac92\sin^2\theta\Big).
+\]
+At a critical point $t+1/t=\frac92\sin^2\theta-2\le\frac52$, so
+$\frac12\le t\le2$ and $\sin^2\theta\ge\frac89$. There
+$|\gamma_y|=|\sin\theta|\,(t+1)t^{-1/3}$, and $(t+1)t^{-1/3}$ increases
+from $\frac32\,2^{1/3}$ to $3\cdot2^{-1/3}$ on this interval. Hence
+$2^{5/6}\le|\gamma_y|\le3\cdot2^{-1/3}$, while
+$|\gamma_x|=|\cos\theta|\,t^{-1/3}|t/2-1|\le2^{1/3}/4$.
+
+The complement of the rectangles is connected and consists of regular
+values. By properness the number of preimages is constant there. On
+the horizontal axis $\gamma_y=0$ forces $\eta_y=0$, and the equation
+$\eta_x(|\eta_x|^{-3}/2-1)=\gamma_x$ has one solution of each sign by
+monotonicity. For $\gamma=0$ these are $\pm2^{-1/3}$. Finally let
+$\gamma=(0,\pm3)$. If $\eta_x\ne0$ then $t=2$, and
+$|\gamma_y|=3|\eta_y|\le3\cdot2^{-1/3}<3$, which is impossible.
+\end{proof}
+
+The lemma leaves room for more zeros inside the rectangles only. On
+the vertical axis one checks in the same way that there are $4$ zeros
+exactly when $3\cdot2^{-2/3}<|\gamma_y|<3\cdot2^{-1/3}$, that is, for
+$|\gamma_y|$ between $1.89$ and $2.38$ approximately. The script
+\texttt{exchange\_loop.py} draws the curve of critical values. It
+bounds $2$ small islands, each with $3$ cusps, contained in
+$|\gamma_x|<0.22$ and $1.83<|\gamma_y|<2.39$.
+
+\begin{center}
+\begin{tikzpicture}[x=.74cm,y=.74cm,font=\small]
+\draw[gray!65,->] (-3.9,0)--(4.1,0) node[right] {$\gamma_x$};
+\draw[gray!65,->] (0,-3.1)--(0,3.9) node[above] {$\gamma_y$};
+\fill[blue!80!black] plot coordinates {(-0.167,1.886) (-0.153,1.906) (-0.141,1.925) (-0.129,1.945) (-0.118,1.966) (-0.107,1.987) (-0.098,2.008) (-0.088,2.029) (-0.079,2.050) (-0.070,2.072) (-0.062,2.094) (-0.054,2.116) (-0.047,2.138) (-0.040,2.161) (-0.034,2.183) (-0.028,2.206) (-0.022,2.228) (-0.017,2.251) (-0.013,2.274) (-0.009,2.297) (-0.005,2.320) (-0.003,2.343) (-0.001,2.367) (-0.000,2.381) (0.000,2.372) (0.002,2.349) (0.005,2.326) (0.008,2.303) (0.012,2.280) (0.016,2.257) (0.021,2.234) (0.027,2.211) (0.032,2.188) (0.039,2.166) (0.045,2.144) (0.053,2.121) (0.060,2.099) (0.068,2.077) (0.077,2.055) (0.086,2.034) (0.095,2.013) (0.105,1.991) (0.116,1.970) (0.127,1.950) (0.138,1.930) (0.150,1.910) (0.167,1.886) (0.177,1.871) (0.192,1.853) (0.208,1.836) (0.211,1.834) (0.194,1.844) (0.173,1.855) (0.152,1.864) (0.129,1.871) (0.107,1.877) (0.084,1.882) (0.061,1.886) (0.038,1.888) (0.014,1.890) (-0.009,1.890) (-0.032,1.889) (-0.055,1.887) (-0.079,1.883) (-0.101,1.879) (-0.124,1.873) (-0.146,1.866) (-0.168,1.857) (-0.189,1.847) (-0.209,1.835) (-0.211,1.834) (-0.195,1.849) (-0.180,1.867)} -- cycle;
+\fill[blue!80!black] plot coordinates {(-0.167,-1.886) (-0.153,-1.906) (-0.141,-1.925) (-0.129,-1.945) (-0.118,-1.966) (-0.107,-1.987) (-0.098,-2.008) (-0.088,-2.029) (-0.079,-2.050) (-0.070,-2.072) (-0.062,-2.094) (-0.054,-2.116) (-0.047,-2.138) (-0.040,-2.161) (-0.034,-2.183) (-0.028,-2.206) (-0.022,-2.228) (-0.017,-2.251) (-0.013,-2.274) (-0.009,-2.297) (-0.005,-2.320) (-0.003,-2.343) (-0.001,-2.367) (-0.000,-2.381) (0.000,-2.372) (0.002,-2.349) (0.005,-2.326) (0.008,-2.303) (0.012,-2.280) (0.016,-2.257) (0.021,-2.234) (0.027,-2.211) (0.032,-2.188) (0.039,-2.166) (0.045,-2.144) (0.053,-2.121) (0.060,-2.099) (0.068,-2.077) (0.077,-2.055) (0.086,-2.034) (0.095,-2.013) (0.105,-1.991) (0.116,-1.970) (0.127,-1.950) (0.138,-1.930) (0.150,-1.910) (0.167,-1.886) (0.177,-1.871) (0.192,-1.853) (0.208,-1.836) (0.211,-1.834) (0.194,-1.844) (0.173,-1.855) (0.152,-1.864) (0.129,-1.871) (0.107,-1.877) (0.084,-1.882) (0.061,-1.886) (0.038,-1.888) (0.014,-1.890) (-0.009,-1.890) (-0.032,-1.889) (-0.055,-1.887) (-0.079,-1.883) (-0.101,-1.879) (-0.124,-1.873) (-0.146,-1.866) (-0.168,-1.857) (-0.189,-1.847) (-0.209,-1.835) (-0.211,-1.834) (-0.195,-1.849) (-0.180,-1.867)} -- cycle;
+\draw[very thick,magenta!74!black] (0,0)--(3,0) arc (0:180:3)--cycle;
+\draw[very thick,magenta!74!black,->] (1.4,0)--(1.6,0);
+\draw[very thick,magenta!74!black,->] (0.1,3)--(-0.1,3);
+\draw[very thick,magenta!74!black,->] (-1.6,0)--(-1.4,0);
+\fill (0,0) circle (1.7pt);
+\fill[brown!70!black] (0.794,0) circle (1.7pt) (-0.794,0) circle (1.7pt);
+\node[blue!80!black] at (0.95,2.1) {$4$};
+\node[blue!80!black] at (0.95,-2.1) {$4$};
+\node at (2.05,1.1) {$2$};
+\node[align=left,text width=6.2cm,anchor=west] at (4.9,0.5)
+{Positions $\gamma$ of the light body in the tidal model. The $2$ islands carry $4$ zeros, with $2$ zeros elsewhere. When the light body follows the half disk from the origin, the zeros starting at the $2$ brown points, drawn relative to the light body, are exchanged.};
+\end{tikzpicture}
+\end{center}
+
+\begin{thm}
+Let the masses $m_1,m_2$ be placed as above. For $\varepsilon$
+small enough, let a third body of mass $\varepsilon=\kappa\delta^3$
+describe the boundary of the half disk $|a_3|\le3\delta$,
+${\rm Im}\,a_3\ge0$, starting from the origin. At each point of this
+loop the $3$ bodies have exactly $2$ physical zeros, both simple, and
+continuation along the loop exchanges them. Along the circle
+$|a_3|=3\delta$ each of the $2$ physical zeros returns to itself.
+\end{thm}
+
+\begin{proof}
+We begin with the model. Let $\Gamma$ be the boundary of the half
+disk $|\gamma|\le3$, $\gamma_y\ge0$. By the lemma each point of
+$\Gamma$ has $2$ preimages, at which $\Phi$ is a local diffeomorphism.
+Let $\rho(x,y)=(-x,y)$. Then $\Phi\rho=\rho\Phi$, and $\rho$ maps
+$\Gamma$ to itself. Follow the preimages along the right half of
+$\Gamma$, from the origin to $Q=(0,3)$. This gives a bijection $\beta$
+from $\Phi^{-1}(0)$ to $\Phi^{-1}(Q)$. Along the left half, from the
+origin to $Q$, we obtain $\rho\beta\rho=\beta\rho$, because $\rho$
+fixes the points of $\Phi^{-1}(Q)$, which lie on the vertical axis.
+The permutation of $\Phi^{-1}(0)$ along $\Gamma$ is therefore
+$(\beta\rho)^{-1}\beta=\rho$, which exchanges the points
+$(\pm2^{-1/3},0)$. The same argument on the circle $|\gamma|=3$, cut
+at $(0,3)$ and $(0,-3)$, gives the identity, since now $\rho$ fixes
+all the preimages at both ends.
+
+We now compare with $3$ bodies, for $\gamma$ in the compact set
+$|\gamma|\le3$. A zero of the field lies in the convex hull of the
+bodies, here a triangle within $3\delta$ of the segment joining
+the heavy bodies. Near this segment the field $E$ of the heavy pair
+satisfies $c|p|\le|E(p)|$ with $c>0$, since it vanishes only at the
+origin, with invertible derivative, and is large near the bodies. At a
+zero $p=\delta(\gamma+\eta)$ we have $|E(p)|=\kappa\delta/|\eta|^2$.
+Thus $c|\gamma+\eta||\eta|^2\le\kappa$, which bounds $|\eta|$ above.
+Then $|E(p)|=O(\delta)$, which bounds $|\eta|$ below. So all zeros
+have $\eta$ in a fixed compact annulus, where the scaled equation
+converges to the model together with its derivatives. For $\gamma$ on
+$\Gamma$ or on the circle the model has $2$ nondegenerate zeros,
+depending continuously on $\gamma$. For $\delta$ small enough the scaled
+field therefore has exactly one zero near each of them, nondegenerate,
+and no other zero in the annulus. The continuation follows that of the
+model.
+\end{proof}
+
+In the script, the exchange is observed for masses $1,2,10^{-6}$, and
+the number of physical zeros along the loop is recomputed from the
+$34$ complex zeros. A loop of triangles can thus exchange $2$ physical
+zeros, by passing between the islands. More generally, in the model,
+the same symmetry argument applies below the horizontal axis. So for
+a closed path of $\gamma$ which avoids the $2$ rectangles of the
+lemma, the $2$ zeros are exchanged exactly when the winding numbers
+of the path around the $2$ rectangles have an odd sum.
+
+\section{Permutations along periodic orbits}
+
+We now let the bodies move. After a period of a periodic orbit the
+compact zeros are permuted, as soon as they stay simple, and we can
+ask what this permutation is, in particular on the physical zeros.
+There is first an obstruction, which covers many classical periodic
+orbits.
+
+\begin{prop}
+Consider a periodic, collision-free planar Newtonian motion of $N$
+bodies such that $a_i(-t)=\sigma a_i(t)$ for all $i$ and $t$,
+where $\sigma$ is the reflection in a line, or the identity. If the
+physical zeros are simple at all times, each of them returns to itself
+after a period.
+\end{prop}
+
+\begin{proof}
+Let $T$ be the period. If $p(t)$ is a continuous branch of physical
+zeros then so is $\sigma p(-t)$. For a reflection, the bodies lie on
+its line at the times $0$ and $T/2$, since $a_i(T/2)=a_i(-T/2)$. At a
+collinear configuration every physical zero lies on the line, because
+the normal component of the field at a point at height $y$ is
+$-y\sum_im_i/r_i^3$. Hence $p(0)$ and $p(T/2)$ are fixed by $\sigma$.
+The branches $p(t)$ and $\sigma p(-t)$ agree at time $0$, so they
+coincide by simplicity. Then $p(-T/2)=\sigma p(T/2)=p(T/2)$, and the
+interval from $-T/2$ to $T/2$ is a period. For the identity the
+relation $p(-t)=p(t)$ gives the same conclusion at once.
+\end{proof}
+
+When $\sigma$ is the identity the bodies stop at time $0$ and retrace
+their paths, and the argument applies to every simple compact zero.
+When bodies of equal masses may be permuted, exchanges appear for a
+trivial reason. For instance $3$ collinear bodies of masses $m,m',m$
+in rigid rotation about the middle one generate a field whose period
+is half a turn, after which the $2$ physical zeros are exchanged.
+
+The proposition does not cover a time reversal which permutes bodies
+of equal masses, and this leaves room for a true exchange, with all
+bodies back at their places. Take $2$ bodies of mass $1/2$ at distance
+$1$, in uniform circular motion of period $2\pi$, and a light body. In
+the frame of the pair, and in the limit where the light mass vanishes,
+which is the restricted problem \cite{Sz}, the reflection in the
+perpendicular bisector of the pair combined with time reversal
+preserves the equations of motion. So an orbit which meets the
+bisector twice at right angles is periodic. The script
+\texttt{exchange\_orbit.py} starts from the midpoint of the pair,
+along its axis, and tunes the speed so that the next crossing of the
+bisector is perpendicular. It finds the initial speed $1.2572682$, a
+second crossing at height $-2.0915$ and the period $T=8.229535$. The
+orbit stays at distance at least $0.063$ from the heavy bodies.
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1.15cm,font=\small]
+\draw[gray!65,->] (-2.25,0)--(2.35,0);
+\draw[gray!65,dashed] (0,-2.35)--(0,0.95);
+\draw[very thick,magenta!74!black] plot coordinates {(0.000,0.000) (0.086,-0.006) (0.170,-0.021) (0.206,-0.030) (0.215,-0.033) (0.224,-0.035) (0.234,-0.038) (0.244,-0.040) (0.251,-0.042) (0.254,-0.043) (0.265,-0.046) (0.275,-0.049) (0.286,-0.052) (0.298,-0.055) (0.309,-0.058) (0.321,-0.061) (0.334,-0.064) (0.347,-0.067) (0.360,-0.070) (0.375,-0.073) (0.390,-0.075) (0.405,-0.077) (0.416,-0.078) (0.422,-0.079) (0.440,-0.079) (0.459,-0.078) (0.479,-0.076) (0.500,-0.070) (0.521,-0.061) (0.541,-0.048) (0.557,-0.031) (0.567,-0.019) (0.571,-0.013) (0.580,0.006) (0.588,0.025) (0.593,0.043) (0.595,0.054) (0.596,0.060) (0.599,0.076) (0.601,0.092) (0.602,0.107) (0.603,0.121) (0.604,0.135) (0.604,0.139) (0.604,0.148) (0.604,0.161) (0.604,0.173) (0.604,0.185) (0.604,0.196) (0.604,0.208) (0.604,0.219) (0.604,0.222) (0.604,0.229) (0.603,0.239) (0.603,0.249) (0.603,0.259) (0.603,0.269) (0.603,0.278) (0.604,0.308) (0.609,0.390) (0.625,0.473) (0.656,0.551) (0.705,0.621) (0.767,0.675) (0.842,0.713) (0.923,0.734) (1.008,0.739) (1.091,0.729) (1.172,0.708) (1.252,0.676) (1.324,0.637) (1.394,0.588) (1.458,0.534) (1.518,0.475) (1.571,0.411) (1.621,0.341) (1.664,0.270) (1.703,0.195) (1.735,0.118) (1.763,0.038) (1.786,-0.042) (1.803,-0.125) (1.816,-0.210) (1.823,-0.294) (1.826,-0.376) (1.823,-0.462) (1.817,-0.546) (1.805,-0.629) (1.789,-0.710) (1.769,-0.794) (1.744,-0.874) (1.716,-0.953) (1.683,-1.031) (1.647,-1.105) (1.607,-1.180) (1.564,-1.251) (1.517,-1.320) (1.465,-1.390) (1.411,-1.455) (1.354,-1.518) (1.297,-1.575) (1.234,-1.633) (1.168,-1.687) (1.103,-1.737) (1.032,-1.786) (0.962,-1.829) (0.887,-1.872) (0.813,-1.909) (0.737,-1.943) (0.659,-1.974) (0.577,-2.002) (0.497,-2.025) (0.416,-2.046) (0.334,-2.062) (0.251,-2.075) (0.168,-2.084) (0.084,-2.090) (-0.000,-2.092) (-0.003,-2.092) (-0.087,-2.090) (-0.171,-2.084) (-0.254,-2.074) (-0.337,-2.061) (-0.419,-2.045) (-0.500,-2.025) (-0.580,-2.001) (-0.662,-1.972) (-0.740,-1.941) (-0.816,-1.907) (-0.890,-1.870) (-0.965,-1.828) (-1.035,-1.784) (-1.106,-1.735) (-1.171,-1.685) (-1.237,-1.630) (-1.299,-1.573) (-1.357,-1.515) (-1.413,-1.453) (-1.467,-1.388) (-1.519,-1.318) (-1.565,-1.248) (-1.608,-1.178) (-1.649,-1.102) (-1.684,-1.028) (-1.717,-0.950) (-1.745,-0.871) (-1.770,-0.791) (-1.790,-0.707) (-1.805,-0.626) (-1.817,-0.542) (-1.824,-0.459) (-1.826,-0.373) (-1.823,-0.291) (-1.816,-0.207) (-1.803,-0.122) (-1.785,-0.040) (-1.762,0.041) (-1.734,0.121) (-1.701,0.197) (-1.663,0.272) (-1.620,0.343) (-1.570,0.413) (-1.516,0.477) (-1.457,0.536) (-1.392,0.590) (-1.322,0.638) (-1.250,0.677) (-1.170,0.709) (-1.090,0.730) (-1.006,0.739) (-0.921,0.734) (-0.841,0.713) (-0.766,0.674) (-0.703,0.619) (-0.655,0.549) (-0.625,0.471) (-0.609,0.388) (-0.604,0.305) (-0.603,0.281) (-0.603,0.272) (-0.603,0.263) (-0.603,0.253) (-0.603,0.243) (-0.603,0.233) (-0.604,0.222) (-0.604,0.219) (-0.604,0.211) (-0.604,0.200) (-0.604,0.189) (-0.604,0.177) (-0.604,0.165) (-0.604,0.152) (-0.604,0.139) (-0.604,0.135) (-0.603,0.126) (-0.602,0.112) (-0.601,0.097) (-0.600,0.082) (-0.597,0.066) (-0.594,0.049) (-0.589,0.031) (-0.583,0.012) (-0.574,-0.007) (-0.562,-0.025) (-0.547,-0.043) (-0.528,-0.057) (-0.507,-0.067) (-0.493,-0.072) (-0.486,-0.074) (-0.466,-0.078) (-0.446,-0.079) (-0.428,-0.079) (-0.411,-0.078) (-0.395,-0.076) (-0.379,-0.074) (-0.365,-0.071) (-0.351,-0.068) (-0.338,-0.065) (-0.330,-0.063) (-0.325,-0.062) (-0.313,-0.059) (-0.301,-0.056) (-0.290,-0.053) (-0.279,-0.050) (-0.268,-0.047) (-0.258,-0.044) (-0.247,-0.041) (-0.237,-0.039) (-0.228,-0.036) (-0.218,-0.033) (-0.209,-0.031) (-0.167,-0.021) (-0.084,-0.005) (0.000,0.000)};
+\draw[very thick,magenta!74!black,->] (0.15,0)--(0.33,0);
+\draw[very thick,magenta!74!black,->] (1.491,-1.356)--(1.471,-1.382);
+\draw[very thick,magenta!74!black,->] (-1.491,-1.356)--(-1.511,-1.329);
+\fill (-0.5,0) circle (2.4pt) (0.5,0) circle (2.4pt);
+\fill[blue!80!black] (0,0) circle (1.6pt);
+\node[align=left,text width=6.6cm,anchor=west] at (2.75,-0.75)
+{The orbit of the light body in the frame of the $2$ heavy bodies, which are the black dots. It leaves the midpoint along the axis, passes close to a heavy body, and comes back after crossing the dashed bisector far below. At the scale of this picture the $2$ islands are hidden in the blue dot.};
+\end{tikzpicture}
+\end{center}
+
+Here $\kappa=8$, so for a light mass $\varepsilon$ the islands lie on
+the bisector at heights close to $\pm2.1\,\delta$, with
+$\delta=(\varepsilon/8)^{1/3}$. The orbit passes between them at the
+midpoint, and its other crossing of the bisector is far below. Its
+winding numbers around the upper and lower islands are $0$ and $-1$.
+So the $2$ physical zeros should be exchanged after one period. The
+script confirms this for $\varepsilon=10^{-6}$. With the heavy pair
+kept on its circle, each of the $2$ zeros arrives at the initial
+position of the other. For the $3$ bodies moving under Newton's law
+from the same initial data, the light body is back after the time $T$
+within $0.09\,\delta$ of the midpoint of the pair, and again each zero
+has taken the place of the other.
+
+What happens is simple. Far from the midpoint one zero sits near the
+balance point of the pair, and the other accompanies the light body.
+When the light body passes between the islands, the $2$ zeros exchange
+these roles.
+
+This is a numerical observation. The orbit comes from a transversal
+zero of a shooting function, and the motion of the $3$ bodies with
+$\varepsilon=10^{-6}$ is only approximately periodic. The problem of
+$3$ bodies with $2$ equal masses has the same time reversal, so the
+orbit should persist for small $\varepsilon$ as a motion which is
+periodic in a rotating frame. We did not carry out this continuation.
+We also do not know an example with comparable masses, or one which
+is periodic in a fixed frame.
+
+For comparable masses, an interesting case is the figure-eight orbit
+of $3$ equal masses of Moore \cite{Moore} and Chenciner and Montgomery
+\cite{CM}. After a third of the period $T$ the bodies are permuted
+cyclically, so the field has period $T/3$. There are no zeros at
+infinity for $3$ equal masses. The script \texttt{figure\_eight.py}
+integrates the motion from the initial data of \cite{Simo} and follows
+the $34$ zeros numerically. They stay simple, and $8$ of them are real
+at all times, meaning that $w=\bar z$, with $2$ on each choice of
+signs of the distances. The permutations of the $34$ zeros have the
+following numbers of cycles.
+\begin{center}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+length of the cycle&$1$&$2$&$3$&$6$\\ \hline
+after the time $T/3$&$2$&$4$&$4$&$2$\\ \hline
+after the period $T$&$14$&$10$&$0$&$0$\\ \hline
+\end{tabular}
+\end{center}
+After the time $T/3$ the fixed points are the physical zeros, and the
+other $6$ real zeros form $2$ of the cycles of length $3$. After the
+full period all the real zeros are fixed. So a periodic orbit can
+permute the complex zeros in a nontrivial way, while returning each
+real zero to its place.
+
+We do not know which permutations of the compact zeros can occur
+after a period. Over independent complexified sites the monodromy is
+transitive, which suggests studying first the closed paths of real
+sites, where the permutation commutes with conjugation.
+
+\phantomsection\addcontentsline{toc}{section}{References}
+\begin{thebibliography}{99}
+\bibitem{AK} A. Albouy and V. Kaloshin, Finiteness of central configurations of five bodies in the plane, \emph{Ann. of Math.} \textbf{176} (2012), 535--588.
+\bibitem{ABK} P. Arathoon, G. Ball and M.D. Kvalheim, The Maxwell conjecture is false, arXiv:2607.27197 (2026).
+\bibitem{CH} J.A. Carrillo and Y. Huang, Explicit equilibrium solutions for the aggregation equation with power-law potentials, \emph{Kinet. Relat. Models} \textbf{10} (2017), 171--192.
+\bibitem{CSW} D. Chafa\"i, E.B. Saff and R.S. Womersley, On the solution of a Riesz equilibrium problem and integral identities for special functions, \emph{J. Math. Anal. Appl.} \textbf{515} (2022), 126367.
+\bibitem{CPPR} S. Chatterjee, R. Peled, Y. Peres and D. Romik, Gravitational allocation to Poisson points, \emph{Ann. of Math.} \textbf{172} (2010), 617--671.
+\bibitem{CM} A. Chenciner and R. Montgomery, A remarkable periodic solution of the three-body problem in the case of equal masses, \emph{Ann. of Math.} \textbf{152} (2000), 881--901.
+\bibitem{EFO} H. Edelsbrunner, C.D. Fillmore and G. Oliveira, Counting equilibria of the electrostatic potential, \emph{Proc. Lond. Math. Soc.} \textbf{132} (2026), e70163.
+\bibitem{EPS} A. Enciso and D. Peralta-Salas, The finiteness conjecture for equilibria of electric fields generated by point charges of one sign, arXiv:2609.03965 (2026).
+\bibitem{GNNS} A. Gabrielov, D. Novikov, T. Novikov and B. Shapiro, From 12 to 6: sharpening the three-charge bound in Maxwell's problem, arXiv:2607.28785 (2026).
+\bibitem{GNS} A. Gabrielov, D. Novikov and B. Shapiro, Mystery of point charges, \emph{Proc. London Math. Soc.} \textbf{95} (2007), 443--472.
+\bibitem{Hansen} D. Hansen, Motion and gravitational radiation of a binary system consisting of an oscillating and rotating coplanar dusty disk and a point-like object, arXiv:gr-qc/0501071 (2005).
+\bibitem{Hoeffding} W. Hoeffding, The strong law of large numbers for $U$-statistics, Institute of Statistics, University of North Carolina, Mimeograph Series \textbf{302} (1961).
+\bibitem{Kab} Z. Kabluchko, Critical points of random polynomials with independent identically distributed roots, \emph{Proc. Amer. Math. Soc.} \textbf{143} (2015), 695--702.
+\bibitem{Kil} K. Killian, A remark on Maxwell's conjecture for planar charges, \emph{Complex Var. Elliptic Equ.} \textbf{54} (2009), 1073--1078.
+\bibitem{LT} T.L. Lee and Y.L. Tsai, Nine equilibrium points of four point charges on the plane, \emph{Appl. Math. Lett.} \textbf{132} (2022), 108207.
+\bibitem{Moore} C. Moore, Braids in classical dynamics, \emph{Phys. Rev. Lett.} \textbf{70} (1993), 3675--3679.
+\bibitem{Simo} C. Sim\'o, Dynamical properties of the figure eight solution of the three-body problem, \emph{Contemp. Math.} \textbf{292} (2002), 209--228.
+\bibitem{Sz} V. Szebehely, Theory of orbits, Academic Press (1967).
+\bibitem{Tsai1} Y.L. Tsai, Special cases of three point charges, \emph{Nonlinearity} \textbf{24} (2011), 3299--3321.
+\bibitem{Tsai2} Y.L. Tsai, Maxwell's conjecture on three point charges with equal magnitudes, \emph{Phys. D} \textbf{309} (2015), 86--98.
+\bibitem{UY} A.Y. Uteshev and M.V. Yashina, On Maxwell's conjecture for Coulomb potential generated by point charges, \emph{Lecture Notes in Comput. Sci.} \textbf{9570} (2016), 68--80.
+\bibitem{Zol} V. Zolotov, Upper bounds for the number of isolated critical points via Thom-Milnor theorem, arXiv:2307.00312 (2023).
+\end{thebibliography}
+\end{document}
+

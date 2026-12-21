@@ -1,0 +1,61 @@
+Compact degrees for N = 2 through 7 are 4 34 156 560 1760 5088
+N = 2 passes the pivot identity and corner checks, total pole weight 8
+N = 3 passes the pivot identity and corner checks, total pole weight 34
+N = 4 passes the pivot identity and corner checks, total pole weight 78
+N = 5 passes the pivot identity and corner checks, total pole weight 140
+Exceptional cubic and shape pass. Unit speed of body 3 or 2 gives residues 135 -108
+From rest the coefficient of 1/t^2 is -216000/931
+Fold verified at the origin with g = 0, Dg = diag(0, 18), P_t = -4 and P_xx = -90
+N = 3: monodromy finds 34 zeros of a generic complex fiber, D_N = 34
+       random real sites: 34 finite zeros, 0 escaped, 0 failed, 2 physical
+N = 4: monodromy finds 156 zeros of a generic complex fiber, D_N = 156
+       random real sites: 156 finite zeros, 0 escaped, 0 failed, 3 physical
+N = 5: monodromy finds 560 zeros of a generic complex fiber, D_N = 560
+       random real sites: 560 finite zeros, 0 escaped, 0 failed, 4 physical
+N = 6: monodromy finds 1760 zeros of a generic complex fiber, D_N = 1760
+       random real sites: 1760 finite zeros, 0 escaped, 0 failed, 5 physical
+masses 16, 10, 1, exceptional shape 4/5: 32 finite zeros, 2 escaped, 0 failed
+masses 16, 10, 1, nearby shape: 34 finite zeros, 0 escaped, 0 failed
+fold example at t = -0.01: 34 finite zeros, 4 physical, at [-0.1574+0.2804j -0.1349-0.0983j -0.0322-0.0023j  0.0279-0.0015j]
+fold example at t = 0.01: 34 finite zeros, 2 physical, at [-0.1518+0.2823j -0.1353-0.1072j]
+one heavy body and 3 satellites of mass about 1e-06: 156 finite zeros, 156 near pairs of sites
+zeros near (a_i, b_j), divided by 2^(N-3):
+[[8 9 9 0]
+ [9 8 9 0]
+ [9 9 8 0]
+ [0 0 0 0]]
+the formula for the Jacobian determinant of the model agrees with finite differences
+island of 4 zeros in the model: |g_x| <= 0.2105, 1.8337 <= |g_y| <= 2.3811
+  its boundary has 3 cusps, at [[0.0, 2.3811], [0.2105, 1.8337], [0.2105, 1.8337]] up to symmetry
+  on the axis it is the interval from 3/2^(2/3) = 1.8899 to 3/2^(1/3) = 2.3811
+model, around the upper island: (+x0, 0) -> (-0.793701, 0.000000), (-x0, 0) -> (0.793701, 0.000000), x0 = 0.793701
+model, around both islands: each zero returns to itself
+3 bodies with masses 1, 2, 1e-06: the light body circles a half disk of radius 0.02510
+  zero at (0.006647, 0.000000) arrives at (-0.006634, 0.000000)
+  zero at (-0.006634, 0.000000) arrives at (0.006647, 0.000000)
+  along the full circle of the same radius each zero returns to itself
+  physical zeros at 16 points of the loop: [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+  physical zeros with the light body inside the island: 4
+initial speed 1.2572682167 along the axis, period 8.229535, in units where the pair turns in 2 pi
+second crossing of the bisector at height -2.0915, with vertical speed -1.9e-14
+the orbit closes up to 2.9e-12 and stays at distance at least 0.063 from the heavy bodies
+light mass 1e-06, so delta = 0.00500 and the islands sit near height +-0.01050
+winding numbers of the orbit around the upper and lower islands: 0 and -1
+heavy pair kept on its circle, frame of the pair:
+  zero at (0.003968, 0.000000) arrives at (-0.003968, 0.000000)
+  zero at (-0.003968, 0.000000) arrives at (0.003968, 0.000000)
+  the 2 zeros stay at distance at least 0.00794 from each other
+3 bodies under Newton's law: after the period the pair has turned by 1.946410 and has separation 0.9999951,
+  the light body is at (3.43e-04, 2.36e-04) from the midpoint, in units of delta at (0.069, 0.047)
+  zero at (0.003968, 0.000000) arrives at (-0.003742, 0.000153), in the frame of the pair
+  zero at (-0.003968, 0.000000) arrives at (0.004199, 0.000162), in the frame of the pair
+  each zero ends on the other side of the light body: True
+the orbit closes after the period up to 3.9e-08
+the 34 zeros stay finite, with mutual distances at least 0.686 at the 120 sampled times
+real zeros by signs of the distances, at all sampled times: {'+--': 2, '+-+': 2, '++-': 2, '+++': 2}
+after a third of the period body i sits at the initial place of body [3, 1, 2]
+cycle type after a third of the period: [1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 6, 6]
+cycle type after the full period:       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+physical zeros fixed after a third of the period: True
+cycles of the 6 other real zeros after a third: [3, 3]
+all real zeros fixed after the full period: True
