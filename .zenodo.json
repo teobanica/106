@@ -1,0 +1,30 @@
+{
+  "title": "Complex zeros of planar gravity and their large N limit",
+  "description": "<p>We count the complex equilibria of a planar system of N bodies under Newtonian gravity, on all distance sheets, and determine their distribution in the large N limit. The compact count is 2<sup>N-3</sup>(N-1)(9N-10). In the limit, under an energy bound and a regularity assumption on the cloud of bodies, the 2 coordinates x+iy and x-iy of a typical equilibrium become independent, with laws given by the distribution of the bodies and its conjugate. We obtain a rate for quasi-uniform clouds, path laws for exact Newtonian motions and a classification of escapes to infinity for 3 unequal masses. We also show that 2 physical equilibria can be exchanged along a loop of triangles, and we observe such an exchange along a periodic orbit.</p><p>The record contains the paper and the Python programs used for the computations.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Codex 6.3"
+    },
+    {
+      "name": "Fable 5.2"
+    },
+    {
+      "name": "Banica, Teodor",
+      "affiliation": "CY Cergy Paris Université",
+      "orcid": "0000-0003-4680-0364"
+    }
+  ],
+  "keywords": [
+    "N-body problem",
+    "Newtonian gravity",
+    "equilibrium points",
+    "Maxwell conjecture",
+    "complex zeros",
+    "monodromy",
+    "large N limit",
+    "potential theory",
+    "periodic orbits"
+  ]
+}
